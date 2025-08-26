@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="black_100">#FF000000</color>
+    <color name="black_90">#e6000000</color>
+    <color name="black_80">#cc000000</color>
+    <color name="black_70">#b3000000</color>
+    <color name="black_60">#90000000</color>
+    <color name="black_50">#80000000</color>
+    <color name="black_40">#66000000</color>
+    <color name="black_30">#4d000000</color>
+    <color name="black_20">#33000000</color>
+    <color name="black_10">#1a000000</color>
+
+
+    <color name="week_button">#F54927</color>
+
+
+    <color name="white">#FFFFFF</color>
+
+
+    <color name="color_primary_100">#ffffa045</color>
+    <color name="color_primary_90">#e6ffa045</color>
+    <color name="color_primary_80">#ccffa045</color>
+    <color name="color_primary_70">#b3ffa045</color>
+    <color name="color_primary_60">#99ffa045</color>
+    <color name="color_primary_50">#80ffa045</color>
+    <color name="color_primary_40">#66ffa045</color>
+    <color name="color_primary_30">#4dffa045</color>
+    <color name="color_primary_20">#33ffa045</color>
+    <color name="color_primary_10">#1affa045</color>
+
+    <color name="white_transparent">#00FFffff</color>
+
+    <color name="shimmer_color">#CECFD2</color>
+
+
+
 </resources>

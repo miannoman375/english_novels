@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation"
+    app:startDestination="@id/explore_id">
+
+    <fragment
+        android:id="@+id/explore_id"
+        android:name="com.novels.book.stories.fragment.home_fragment"
+        android:label="fragment_home_fragment"
+        tools:layout="@layout/fragment_home_fragment" />
+    <fragment
+        android:id="@+id/library_id"
+        android:name="com.novels.book.stories.fragment.library_fragment"
+        android:label="fragment_library_fragment"
+        tools:layout="@layout/fragment_library_fragment" />
+    <fragment
+        android:id="@+id/setting_id"
+        android:name="com.novels.book.stories.fragment.setting_fragment"
+        android:label="setting_fragment"
+        tools:layout="@layout/fragment_setting_fragment"/>
+</navigation>

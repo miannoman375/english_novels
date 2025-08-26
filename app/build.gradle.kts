@@ -1,14 +1,16 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.google.gms.google.services)
+    alias(libs.plugins.google.firebase.crashlytics)
 }
 
 android {
-    namespace = "com.reward.earing.novels_english"
+    namespace = "com.novels.book.stories"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.reward.earing.novels_english"
+        applicationId = "com.novels.book.stories"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -33,6 +35,10 @@ android {
     kotlinOptions {
         jvmTarget = "11"
     }
+
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 dependencies {
@@ -42,7 +48,38 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
+    implementation(libs.firebase.database)
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.messaging)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    //// viewmodel
+    val lifecycle_version = "2.5.1"
+    implementation("androidx.lifecycle:lifecycle-viewmodel:$lifecycle_version")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version")
+
+    //// coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+
+
+    ///// image download
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    ///// shimmer
+    implementation("com.facebook.shimmer:shimmer:0.5.0")
+
+    //// admob
+    implementation("com.google.android.gms:play-services-ads:24.5.0")
+
+    //// splash screen
+//    implementation("androidx.core:core-splashscreen:1.0.1")
+
+    // lottie animation
+    implementation("com.airbnb.android:lottie:6.6.7")
+
 }
