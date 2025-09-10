@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "com.novels.book.stories"
+    namespace = "com.novels.book.storieshd"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.novels.book.stories"
+        applicationId = "com.novels.book.storieshd"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -68,18 +68,22 @@ dependencies {
 
 
     ///// image download
-    implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("com.github.bumptech.glide:glide:5.0.4")
 
     ///// shimmer
     implementation("com.facebook.shimmer:shimmer:0.5.0")
 
     //// admob
-    implementation("com.google.android.gms:play-services-ads:24.5.0")
+    implementation("com.google.android.gms:play-services-ads:24.6.0")
 
     //// splash screen
 //    implementation("androidx.core:core-splashscreen:1.0.1")
 
     // lottie animation
     implementation("com.airbnb.android:lottie:6.6.7")
+
+    //// retrofit library
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
 
 }
