@@ -5,5 +5,8 @@
 📖 Discover amazing Urdu novels in one app!
 ✨ Read anywhere, anytime for FREE.
 👉 Install now from Play Store and start your reading journey</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="disc_detail">All novels available in this app are the intellectual property of their respective writers. The app does not claim ownership of any content. Full rights remain with the original authors. This platform only provides readers access for informational and educational purposes. If you believe any content violates your rights or should be removed, please contact us at: [ goharapps62@gmail.com ].</string>
 
 </resources>

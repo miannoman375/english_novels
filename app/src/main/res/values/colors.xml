@@ -16,6 +16,12 @@
 
 
     <color name="white">#FFFFFF</color>
+    <color name="white_100">#FFFFFFFF</color>
+    <color name="white_90">#e6FFFFFF</color>
+    <color name="white_80">#ccFFFFFF</color>
+    <color name="white_70">#b3FFFFFF</color>
+    <color name="white_60">#99FFFFFF</color>
+    <color name="white_50">#80FFFFFF</color>
 
 
     <color name="color_primary_100">#ffffa045</color>
@@ -35,6 +41,9 @@
 
 
     <color name="icon_bg_color">#0D1A38</color>
+
+    <color name="color_blue_dark">#0D1A38</color>
+
 
 
 

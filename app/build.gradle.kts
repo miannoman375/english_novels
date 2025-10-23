@@ -6,17 +6,24 @@ plugins {
 }
 
 android {
-    namespace = "com.novels.book.storieshd"
+    namespace = "com.novels.book.stories"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.novels.book.storieshd"
+        applicationId = "com.novels.book.stories"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.2"
+        versionCode = 3
+        versionName = "1.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val base_url: String = if (project.hasProperty("BASE_URL")) {
+            project.property("BASE_URL") as String
+        } else {
+            "https://urdunovelbox.site/"
+        }
+        buildConfigField("String", "BASE_URL", "\"$base_url\"")
     }
 
     buildTypes {
@@ -38,6 +45,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -77,7 +85,7 @@ dependencies {
     implementation("com.google.android.gms:play-services-ads:24.6.0")
 
     //// splash screen
-//    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.core:core-splashscreen:1.0.1")
 
     // lottie animation
     implementation("com.airbnb.android:lottie:6.6.7")
@@ -85,5 +93,11 @@ dependencies {
     //// retrofit library
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+
+
+//    // Navigation Fragment
+//    implementation("androidx.navigation:navigation-fragment-ktx:2.7.0")
+//// Navigation UI (for BottomNavigationView etc.)
+//    implementation("androidx.navigation:navigation-ui-ktx:2.7.0")
 
 }

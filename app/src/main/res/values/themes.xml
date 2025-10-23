@@ -2,13 +2,15 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.Novels_english" parent="Theme.Material3.DayNight.NoActionBar">
 
-        <item name="android:windowIsTranslucent">true</item>
+<!--        <item name="android:windowIsTranslucent">true</item>-->
 
         <item name="android:windowBackground">@color/white</item>
         <item name="android:statusBarColor">@color/white</item>
 
         <item name="colorSecondaryContainer">@color/white</item>
         <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:windowAnimationStyle">@style/activity_animation</item>
 
     </style>
 
@@ -18,4 +20,12 @@
         <item name="android:windowBackground">@drawable/bg_round_white</item>
     </style>
 
+    <style name="activity_animation">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
+
+        <!-- Jab back press (close) ho -->
+        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+    </style>
 </resources>

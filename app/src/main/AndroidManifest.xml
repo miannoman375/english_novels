@@ -17,30 +17,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Novels_english"
         android:usesCleartextTraffic="true">
+
         <activity
-            android:name=".activity.Splash_Screen"
-            android:exported="true">
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Splash_screen_theme">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-        <activity
-            android:name=".activity.chapters_list_activity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.novels_list_activity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.detail_novel_activity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.read_novel_activity"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity"
-            android:exported="false">
 
         </activity>
 
