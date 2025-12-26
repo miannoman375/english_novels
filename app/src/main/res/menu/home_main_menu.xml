@@ -4,13 +4,22 @@
 
     <item
         android:id="@+id/explore_id"
-        android:icon="@drawable/ic_explore"
-        android:title="Explore" />
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
 
     <item
         android:id="@+id/library_id"
-        android:icon="@drawable/ic_library"
-        android:title="Library" />
+        android:icon="@drawable/ic_categs"
+        android:title="categories" />
+
+    <item
+        android:id="@+id/favourite_id"
+        android:icon="@drawable/icfillfav"
+        android:title="Favourite" />
+    <item
+        android:id="@+id/download_id"
+        android:icon="@drawable/ic_download"
+        android:title="Downloads" />
 
     <item
         android:id="@+id/setting_id"

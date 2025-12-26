@@ -4,13 +4,8 @@
 
 <!--        <item name="android:windowIsTranslucent">true</item>-->
 
-        <item name="android:windowBackground">@color/white</item>
-        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowBackground">@color/app_background</item>
 
-        <item name="colorSecondaryContainer">@color/white</item>
-        <item name="android:windowLightStatusBar">true</item>
-
-        <item name="android:windowAnimationStyle">@style/activity_animation</item>
 
     </style>
 
@@ -20,12 +15,38 @@
         <item name="android:windowBackground">@drawable/bg_round_white</item>
     </style>
 
-    <style name="activity_animation">
-        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
-        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
 
-        <!-- Jab back press (close) ho -->
-        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
-        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+
+    <style name="Native_ad_theme">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">left</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:text">@string/ad_attribution</item>
+        <item name="android:background">#FFCC66</item>
+        <item name="android:width">15dp</item>
+        <item name="android:height">15dp</item>
+    </style>
+
+    <style name="text_light_font">
+        <item name="android:fontFamily">@font/merriweather_light</item>
+    </style>
+
+    <style name="text_regular_font">
+        <item name="android:fontFamily">@font/merriweather</item>
+    </style>
+
+    <style name="text_bold_font">
+        <item name="android:fontFamily">@font/merriweather_bold</item>
+    </style>
+
+    <style name="text_extra_bold_font">
+        <item name="android:fontFamily">@font/merriweather_black</item>
+    </style>
+
+
+    <style name="Progress_Bar" parent="ThemeOverlay.MaterialComponents.Light">
+        <item name="colorAccent">@color/progress_bar</item>
     </style>
 </resources>

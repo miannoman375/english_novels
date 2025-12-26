@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Urdu Novels &amp; Books &amp; Stories</string>
+    <string name="app_name_short">Urdu Novels</string>
 
     <string name="Share_Message">
 📖 Discover amazing Urdu novels in one app!
@@ -8,5 +9,26 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="disc_detail">All novels available in this app are the intellectual property of their respective writers. The app does not claim ownership of any content. Full rights remain with the original authors. This platform only provides readers access for informational and educational purposes. If you believe any content violates your rights or should be removed, please contact us at: [ goharapps62@gmail.com ].</string>
+
+    <string name="ad_attribution">Ad</string>
+
+
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="more_apps">More Apps</string>
+    <string name="share_app">Share App</string>
+    <string name="rate_us">Rate Us</string>
+    <string name="disclaimer">Disclaimer (Instant Removal)</string>
+    <string name="suggest">Recommend a Suggestion</string>
+    <string name="submit">Submit a Meme</string>
+
+
+
+    <string name="ob_title_1">Endless Stories</string>
+    <string name="ob_title_2">Read with Comfort</string>
+    <string name="ob_title_3">Read Anywhere, Anytime</string>
+
+    <string name="ob_disc_1">Explore thousands of romantic, social, and classic Urdu novels.</string>
+    <string name="ob_disc_2">Personalize your experience with custom fonts</string>
+    <string name="ob_disc_3">Download your favorite novels and enjoy reading without the internet</string>
 
 </resources>

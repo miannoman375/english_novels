@@ -7,7 +7,6 @@
 
     <application
         android:allowBackup="true"
-
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:hardwareAccelerated="true"
@@ -17,26 +16,49 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Novels_english"
         android:usesCleartextTraffic="true">
-
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:theme="@style/Splash_screen_theme">
-
+            android:name=".activity.OnBoardingScreens"
+            android:exported="false" />
+        <activity
+            android:name=".activity.SplashScreen"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
+        <activity
+            android:name=".activity.DownloadedChapsScreen"
+            android:exported="false" />
+        <activity
+            android:name=".activity.NovelsLlistScreen"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ChapsListScreen"
+            android:exported="false" />
+        <activity
+            android:name=".activity.NovelDetailsScreen"
+            android:exported="false" />
+        <activity
+            android:name=".activity.profile_screen"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ReadNovelScreen"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ReadDownNovelScreen"
+            android:exported="false" />
+        <activity
+            android:name=".activity.MainActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="@string/APPID" />
     </application>
 
 </manifest>

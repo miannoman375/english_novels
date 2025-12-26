@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-
-    <style name="Splash_screen_theme" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/white</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_ook</item>
-        <item name="postSplashScreenTheme">@style/Base.Theme.Novels_english</item>
-    </style>
-</resources>

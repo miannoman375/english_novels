@@ -6,7 +6,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
 
-    private const val base_url= BuildConfig.BASE_URL
+    private val base_url= "https://urdunovelbox.site//"
 
     val api: ApiService by lazy {
         Retrofit.Builder()

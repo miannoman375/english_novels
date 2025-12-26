@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <color name="black_100">#FF000000</color>
     <color name="black_90">#e6000000</color>
     <color name="black_80">#cc000000</color>
@@ -10,6 +11,8 @@
     <color name="black_30">#4d000000</color>
     <color name="black_20">#33000000</color>
     <color name="black_10">#1a000000</color>
+
+    <color name="black_bg">#A0000000</color>
 
 
     <color name="week_button">#F54927</color>
@@ -37,12 +40,53 @@
 
     <color name="white_transparent">#00FFffff</color>
 
-    <color name="shimmer_color">#CECFD2</color>
+    <color name="shimmer_color">#9D9DA0</color>
 
 
     <color name="icon_bg_color">#0D1A38</color>
 
     <color name="color_blue_dark">#0D1A38</color>
+
+
+    <color name="primary">#3B82F6</color>
+    <color name="secoundy">#F59E0B</color>
+    <color name="back_ground">#F0F9FF</color>
+    <color name="card_back_ground">#F0F9FF</color>
+<!--    <color name="text_color">#4B5563</color>-->
+
+
+    <color name="app_background">#F7F8F9</color>
+    <color name="button_dark">#103b49</color>
+    <color name="button_light">#d6b23d</color>
+    <color name="img_button_bg">#f3f4f6</color>
+    <color name="black">#FF000000</color>
+    <color name="light_red_bg">#FFE9FA</color>
+    <color name="red_img">#eb3e3e</color>
+    <color name="light_gren_bg">#f0fdfa</color>
+    <color name="green_img">#14b8a6</color>
+    <color name="light_yellow_bg">#fefce8</color>
+    <color name="yellow_img">#eab308</color>
+
+    <color name="non_select_dot">#504F6D66</color>
+    <color name="selected_dot">#d6b23d</color>
+
+
+    <color name="green_read">#4CAF50</color>
+
+    <color name="text_color">#000000</color>
+
+    <color name="accent_color_orange">#FF8c00</color>
+    <color name="accent_color">#006064</color>
+    <color name="accent_color_50">#4DB6AC</color>
+
+    <color name="progress_bar">#3f3d56</color>
+
+    <color name="detail_border">#b2d9d9d9</color>
+    <color name="detail_line">#b2d9d9d9</color>
+    <color name="text_gray">#B2222222</color>
+
+    <color name="red">#DB2626</color>
+
 
 
 

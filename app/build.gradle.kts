@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.gms.google.services)
     alias(libs.plugins.google.firebase.crashlytics)
+    alias(libs.plugins.org.jetbrains.kotlin.kapt)
 }
 
 android {
@@ -13,8 +14,8 @@ android {
         applicationId = "com.novels.book.stories"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.3"
+        versionCode = 5
+        versionName = "1.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -33,6 +34,16 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            resValue("string", "APPID", "ca-app-pub-6688122755537638~7364309728")
+            resValue("string", "INTERSID", "ca-app-pub-6688122755537638/6308653742")
+            resValue("string", "NATIVEID", "ca-app-pub-6688122755537638/3769926793")
+            resValue("string", "BANNERID", "ca-app-pub-6688122755537638/3310955317")
+        }
+        debug {
+            resValue("string", "APPID", "ca-app-pub-3940256099942544~3347511713")
+            resValue("string", "INTERSID", "ca-app-pub-3940256099942544/1033173712")
+            resValue("string", "NATIVEID", "ca-app-pub-3940256099942544/2247696110")
+            resValue("string", "BANNERID", "ca-app-pub-3940256099942544/9214589741")
         }
     }
     compileOptions {
@@ -62,6 +73,8 @@ dependencies {
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.messaging)
+    implementation(libs.navigation.fragment.ktx)
+    implementation(libs.navigation.ui.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -93,6 +106,21 @@ dependencies {
     //// retrofit library
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+
+    ///slider dots
+    implementation("com.tbuonomo:dotsindicator:5.1.0")
+
+
+    /// ok http
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.airbnb.android:lottie:6.7.1")
+
+
+    val room_version = "2.6.1"
+    implementation ("androidx.room:room-runtime:2.8.3")
+    implementation ("androidx.room:room-ktx:2.8.3")
+    kapt("androidx.room:room-compiler:2.8.3")
+
 
 
 //    // Navigation Fragment

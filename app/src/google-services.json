@@ -1,13 +1,14 @@
 {
   "project_info": {
-    "project_number": "891651507356",
-    "project_id": "urdu-novels-929b6",
-    "storage_bucket": "urdu-novels-929b6.firebasestorage.app"
+    "project_number": "1095869041713",
+    "firebase_url": "https://english-novels-cd457-default-rtdb.firebaseio.com",
+    "project_id": "english-novels-cd457",
+    "storage_bucket": "english-novels-cd457.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:891651507356:android:e8461a1e5064f60b625959",
+        "mobilesdk_app_id": "1:1095869041713:android:debff14c8a00d4b0181910",
         "android_client_info": {
           "package_name": "com.novels.book.stories"
         }
@@ -15,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBLfQCPf82-tlGVg5IeCRPhSBf00mJA08k"
+          "current_key": "AIzaSyD3RgTes3Ws18_advh7kcDzDG1iW2TUAGc"
         }
       ],
       "services": {

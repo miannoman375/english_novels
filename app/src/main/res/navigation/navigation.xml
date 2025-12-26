@@ -7,70 +7,53 @@
 
     <fragment
         android:id="@+id/explore_id"
-        android:name="com.novels.book.stories.fragment.home_fragment"
+        android:name="com.novels.book.stories.fragment.HomeFragment"
         android:label="fragment_home_fragment"
-        tools:layout="@layout/fragment_home_fragment" >
-        <action
-            android:id="@+id/action_explore_id_to_home_novel_detail_fragment"
-            app:destination="@id/home_novel_detail_fragment" />
+        tools:layout="@layout/fragment_home_fragment">
+        <argument
+            android:name="cached"
+            android:defaultValue="=true"
+            app:argType="boolean" />
     </fragment>
     <fragment
         android:id="@+id/library_id"
-        android:name="com.novels.book.stories.fragment.library_fragment"
+        android:name="com.novels.book.stories.fragment.CategoriesFragment"
         android:label="fragment_library_fragment"
-        tools:layout="@layout/fragment_library_fragment" >
-        <action
-            android:id="@+id/action_library_id_to_novel_detail_fragment"
-            app:destination="@id/novel_detail_fragment" />
+        tools:layout="@layout/fragment_library_fragment">
+        <argument
+            android:name="cached"
+            android:defaultValue="=true"
+            app:argType="boolean" />
     </fragment>
     <fragment
         android:id="@+id/setting_id"
-        android:name="com.novels.book.stories.fragment.setting_fragment"
+        android:name="com.novels.book.stories.fragment.SettingFragment"
         android:label="setting_fragment"
-        tools:layout="@layout/fragment_setting_fragment"/>
-
-    <fragment
-        android:id="@+id/novel_detail_fragment"
-        android:name="com.novels.book.stories.fragment.lib_novel_detail_fragment"
-        android:label="fragment_novel_detail_fragment"
-        tools:layout="@layout/fragment_novel_detail_fragment">
-        <action
-            android:id="@+id/action_novel_detail_fragment_to_episodes_list_fragment"
-            app:destination="@id/episodes_list_fragment" />
+        tools:layout="@layout/fragment_setting_fragment">
+        <argument
+            android:name="cached"
+            android:defaultValue="=true"
+            app:argType="boolean" />
     </fragment>
     <fragment
-        android:id="@+id/episodes_list_fragment"
-        android:name="com.novels.book.stories.fragment.lib_episodes_list_fragment"
-        android:label="fragment_episodes_list_fragment"
-        tools:layout="@layout/fragment_episodes_list_fragment" >
-        <action
-            android:id="@+id/action_episodes_list_fragment_to_read_novel_fragment"
-            app:destination="@id/read_novel_fragment" />
+        android:id="@+id/favourite_id"
+        android:name="com.novels.book.stories.fragment.FavFragment"
+        android:label="fragment_fav_fragment"
+        tools:layout="@layout/fragment_fav_fragment">
+        <argument
+            android:name="cached"
+            android:defaultValue="=true"
+            app:argType="boolean" />
     </fragment>
     <fragment
-        android:id="@+id/read_novel_fragment"
-        android:name="com.novels.book.stories.fragment.lib_read_novel_fragment"
-        android:label="fragment_read_novel_fragment"
-        tools:layout="@layout/fragment_read_novel_fragment" />
-    <fragment
-        android:id="@+id/home_novel_detail_fragment"
-        android:name="com.novels.book.stories.fragment.home_novel_detail_fragment"
-        android:label="home_novel_detail_fragment" >
-        <action
-            android:id="@+id/action_home_novel_detail_fragment_to_home_episodes_list_fragment"
-            app:destination="@id/home_episodes_list_fragment" />
+        android:id="@+id/download_id"
+        android:name="com.novels.book.stories.fragment.DownloadsFragment"
+        android:label="fragment_download_fragment"
+        tools:layout="@layout/fragment_download_fragment">
+        <argument
+            android:name="cached"
+            android:defaultValue="=true"
+            app:argType="boolean" />
     </fragment>
-    <fragment
-        android:id="@+id/home_episodes_list_fragment"
-        android:name="com.novels.book.stories.fragment.home_episodes_list_fragment"
-        android:label="home_episodes_list_fragment" >
-        <action
-            android:id="@+id/action_home_episodes_list_fragment_to_home_read_novel_fragment"
-            app:destination="@id/home_read_novel_fragment" />
-    </fragment>
-    <fragment
-        android:id="@+id/home_read_novel_fragment"
-        android:name="com.novels.book.stories.fragment.home_read_novel_fragment"
-        android:label="home_read_novel_fragment" />
 
 </navigation>
