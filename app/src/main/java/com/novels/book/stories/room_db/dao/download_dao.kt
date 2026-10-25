@@ -31,7 +31,7 @@ interface download_dao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun add_chap_read(chapter: read_chapter)
 
-    @Query("SELECT * FROM downloaded_chapters WHERE novId = :novId")
+    @Query("SELECT * FROM read_chapter WHERE novId = :novId")
     suspend fun get_read_chaps(novId: Int): List<read_chapter>
 
     @Query(value = "SELECT * FROM read_chapter WHERE chapterId = :nid")

@@ -2,9 +2,13 @@ package com.novels.book.stories.utils
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.Dialog
 import android.graphics.Rect
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
+import android.view.View
 import android.view.WindowMetrics
 import android.widget.Button
 import android.widget.FrameLayout
@@ -37,18 +41,58 @@ object Admobutils {
     private var clickCounter = 0
     var nativeAd: NativeAd? = null
 
+    private var progressDialog: Dialog? = null
 
-    //// banner ad
+    private fun showADLoading(activity: Activity) {
+        if (progressDialog == null) {
+            progressDialog = Dialog(activity, R.style.rounddialog)
+            progressDialog?.setContentView(R.layout.item_ad_loading_progress)
+            progressDialog?.setCancelable(false)
+        }
+        progressDialog?.show()
+    }
+
+    private fun dismissADLoading() {
+        progressDialog?.dismiss()
+        progressDialog = null
+    }
+
+
     fun BannerAd(activity: Activity, bID: String) {
+        val adcontainer = activity.findViewById<FrameLayout>(R.id.fl_banner_ad) ?: return
+        val banner_placeholder = adcontainer.findViewById<View>(R.id.banner_placeholder)
+
         if (FirebaseUtils.isAdEnable == true) {
-            val adcontainer = activity.findViewById<FrameLayout>(R.id.fl_banner_ad)
+            // 1. Show placeholder immediately
+            banner_placeholder?.visibility = View.VISIBLE
+
             val adview = AdView(activity)
-            adcontainer.addView(adview)
             adview.adUnitId = bID
             val adSize = getadSize(activity, adcontainer)
             adview.setAdSize(adSize)
+
+            // 2. Set AdListener to handle the transition
+            adview.adListener = object : AdListener() {
+                override fun onAdLoaded() {
+                    super.onAdLoaded()
+                    // Hide placeholder and add the ad only when it's actually ready
+                    banner_placeholder?.visibility = View.GONE
+                    adcontainer.removeAllViews()
+                    adcontainer.addView(adview)
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    super.onAdFailedToLoad(error)
+                    // Hide everything if ad fails so there's no empty dark box
+                    adcontainer.visibility = View.GONE
+                }
+            }
+
             val adRequest = AdRequest.Builder().build()
             adview.loadAd(adRequest)
+
+        } else {
+            adcontainer.visibility = View.GONE
         }
     }
 
@@ -104,37 +148,53 @@ object Admobutils {
 
     ///// Show Interstitial
     fun showInterst(activity: Activity, adUnitId: String, onComplete: () -> Unit) {
+        if (FirebaseUtils.isAdEnable != true) {
+            onComplete()
+            return
+        }
         if (mInterstitialAd != null) {
-            mInterstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
-                override fun onAdDismissedFullScreenContent() {
-                    Log.d("ad_check", "Ad dismissed")
-                     // Reload the next ad
-                    onComplete()
-                    mInterstitialAd = null
-                    load_inters(activity, adUnitId)
-                }
+            showADLoading(activity)
+            Handler(Looper.getMainLooper()).postDelayed({
+                mInterstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
+                    override fun onAdDismissedFullScreenContent() {
+                        Log.d("ad_check", "Ad dismissed")
+                        dismissADLoading()
+                        // Reload the next ad
+                        onComplete()
+                        mInterstitialAd = null
+                        load_inters(activity, adUnitId)
+                    }
 
-                override fun onAdFailedToShowFullScreenContent(p0: AdError) {
-                    Log.d("ad_check", "Ad failed to show: ${p0.message}")
-                    mInterstitialAd = null
-                    onComplete()
-                }
+                    override fun onAdFailedToShowFullScreenContent(p0: AdError) {
+                        dismissADLoading()
+                        Log.d("ad_check", "Ad failed to show: ${p0.message}")
+                        mInterstitialAd = null
+                        onComplete()
+                    }
 
-                override fun onAdShowedFullScreenContent() {
-                    Log.d("ad_check", "Ad showed")
+                    override fun onAdShowedFullScreenContent() {
+                        dismissADLoading()
+                        Log.d("ad_check", "Ad showed")
+                    }
                 }
-            }
-            mInterstitialAd?.show(activity)
+                mInterstitialAd?.show(activity)
+            }, 800)
+
         } else {
             Log.d("ad_check", "Ad not ready, calling callback directly")
             onComplete()
+            load_inters(activity, adUnitId)
         }
     }
 
     //// handle Click
     fun handleClick(activity: Activity, adUnitId: String, onComplete: () -> Unit) {
+        if (FirebaseUtils.isAdEnable != true) {
+            onComplete()
+            return
+        }
         clickCounter++
-        if (clickCounter == 4) {
+        if (clickCounter == 5) {
             clickCounter = 0
             showInterst(activity, adUnitId, onComplete)
         } else {
@@ -144,8 +204,11 @@ object Admobutils {
 
 
     fun loadNativeAd(activity: Activity, adUnitId: String) {
+        val framelayout = activity.findViewById<FrameLayout>(R.id.fl_native_ad)
+        val placeholder = framelayout?.findViewById<View>(R.id.native_placeholder)
 
-        if (FirebaseUtils.isAdEnable==true) {
+        if (FirebaseUtils.isAdEnable == true) {
+            placeholder?.visibility = View.VISIBLE
             val builder = AdLoader.Builder(activity, adUnitId)
 
             builder.forNativeAd { ad ->
@@ -157,7 +220,6 @@ object Admobutils {
                 nativeAd?.destroy()
                 nativeAd = ad
 
-                val frameLayout = activity.findViewById<FrameLayout>(R.id.fl_native_ad)
 
                 @SuppressLint("InflateParams")
                 val adView = activity.layoutInflater.inflate(
@@ -166,7 +228,7 @@ object Admobutils {
                 ) as NativeAdView
                 populateUnifiedNativeAdView(ad, adView)
 
-                frameLayout?.apply {
+                framelayout?.apply {
                     removeAllViews()
                     addView(adView)
                 }
@@ -180,11 +242,9 @@ object Admobutils {
             ).build()
 
             adLoader.loadAd(AdRequest.Builder().build())
+        } else {
+            framelayout.visibility = View.GONE
         }
-    //        else {
-//            Log.d("ads_con", "native ad not load")
-//
-//        }
     }
 
     @SuppressLint("SetTextI18n")

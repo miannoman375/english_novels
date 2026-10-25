@@ -1,90 +1,211 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/primary_bg"
     android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@android:color/white">
+    android:paddingHorizontal="20dp"
+    android:paddingBottom="24dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <View
+        android:id="@+id/top_slider"
+        android:layout_width="60dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_round_accent" />
+
+    <TextView
+        android:id="@+id/headerText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/poppins_bold"
+        android:text="Reader Settings"
+        android:textColor="@color/primary_txt"
+        android:textSize="18sp" />
+
+    <!-- Reading Theme -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/poppins_semibold"
+        android:text="Reading Theme"
+        android:textColor="@color/primary_txt"
+        android:textSize="14sp" />
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:weightSum="3">
 
         <TextView
-            android:id="@+id/headerText"
-            android:text="Reader Settings"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            android:textSize="18sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:id="@+id/btnThemeDay"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_theme_day"
+            android:gravity="center"
+            android:text="☀ Day"
+            android:textColor="#2B2118"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/close_bottom_btn"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:layout_margin="3dp"
-            app:cardCornerRadius="15dp"
-            android:backgroundTint="@color/img_button_bg"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
+        <TextView
+            android:id="@+id/btnThemeSepia"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_theme_sepia"
+            android:gravity="center"
+            android:text="📖 Sepia"
+            android:textColor="#3E2723"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
-            <ImageView
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:padding="8dp"
-                android:src="@drawable/ic_close"
-                app:tint="@color/red" />
-        </androidx.cardview.widget.CardView>
+        <TextView
+            android:id="@+id/btnThemeNight"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_theme_night"
+            android:gravity="center"
+            android:text="🌙 Night"
+            android:textColor="#E0E0E0"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Text Alignment -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/poppins_semibold"
+        android:text="Text Alignment"
+        android:textColor="@color/primary_txt"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:weightSum="3">
+
+        <TextView
+            android:id="@+id/btnAlignRight"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip_selected"
+            android:gravity="center"
+            android:text="Right (دائیں)"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnAlignJustify"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip_unselected"
+            android:gravity="center"
+            android:text="Justify (برابر)"
+            android:textColor="@color/primary_txt"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btnAlignCenter"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip_unselected"
+            android:gravity="center"
+            android:text="Center (درمیان)"
+            android:textColor="@color/primary_txt"
+            android:textSize="13sp" />
+    </LinearLayout>
 
     <!-- Text Size -->
-    <TextView
-        android:text="Text Size"
-        android:textStyle="bold"
-        android:layout_marginTop="20dp"
-        android:fontFamily="@font/poppins"
-        android:textColor="@color/black"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_semibold"
+            android:text="Font Size"
+            android:textColor="@color/primary_txt"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvTextSizeVal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="20 sp"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
 
     <SeekBar
         android:id="@+id/textSizeSeekBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="30"
-        android:progressTint="@color/button_dark"
-        android:thumbTint="@color/button_dark" />
+        android:layout_marginTop="4dp"
+        android:max="24"
+        android:progress="8"
+        android:progressTint="@color/primary_brown"
+        android:thumbTint="@color/primary_brown" />
 
-    <!-- Line spacing -->
-    <TextView
-        android:text="Line Spacing"
-        android:textStyle="bold"
-        android:fontFamily="@font/poppins"
-        android:textColor="@color/black"
-        android:layout_width="wrap_content"
+    <!-- Line Spacing -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"/>
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_semibold"
+            android:text="Line Spacing"
+            android:textColor="@color/primary_txt"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvLineSpacingVal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1.2x"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
 
     <SeekBar
         android:id="@+id/lineSpacingSeekBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="30"
-        android:progressTint="@color/button_dark"
-        android:thumbTint="@color/button_dark"/>
+        android:layout_marginTop="4dp"
+        android:max="20"
+        android:progress="4"
+        android:progressTint="@color/primary_brown"
+        android:thumbTint="@color/primary_brown" />
 
-    <!-- Bottom Spacer (80dp height) -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="@android:color/transparent"/>
 </LinearLayout>

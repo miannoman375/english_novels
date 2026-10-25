@@ -4,67 +4,192 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="16dp"
-    android:layout_margin="5dp"
-    android:elevation="5dp"
-    android:background="@drawable/bg_round_accent">
+    android:layout_marginHorizontal="10dp"
+    android:layout_marginVertical="6dp"
+    android:background="@drawable/bg_offline_novel_card"
+    android:padding="14dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/chap_itms"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cardChapterCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_reading_stat"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="12dp"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/cardReadCount"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvChapsCount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="@color/primary_brown"
+                android:textSize="22sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvChaptersLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:text="Chapters"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvChapsCount"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cardReadCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_reading_stat"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="12dp"
+            app:layout_constraintStart_toEndOf="@id/cardChapterCount"
+            app:layout_constraintEnd_toStartOf="@id/cardRemainingCount"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/text_completed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="#347854"
+                android:textSize="22sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvReadLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:text="Read"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_completed"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cardRemainingCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_reading_stat"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="12dp"
+            app:layout_constraintStart_toEndOf="@id/cardReadCount"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/text_remaining"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="@color/primary_brown"
+                android:textSize="22sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvRemainingLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins"
+                android:gravity="center"
+                android:text="Remaining"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_remaining"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <TextView
         android:id="@+id/text_reading_progress"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="8dp"
+        android:fontFamily="@font/poppins_semibold"
         android:text="Reading Progress"
-        android:textSize="16sp"
-        android:textColor="@color/white"
+        android:textColor="@color/primary_txt"
+        android:textSize="12sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toStartOf="@id/text_percentage"
+        app:layout_constraintTop_toBottomOf="@id/chap_itms" />
 
     <TextView
         android:id="@+id/text_percentage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="40%"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="@color/white"
+        android:fontFamily="@font/poppins_semibold"
+        android:text="0%"
+        android:textColor="@color/primary_brown"
+        android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintBaseline_toBaselineOf="@id/text_reading_progress" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/progressLabelsBottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="text_reading_progress,text_percentage" />
 
     <ProgressBar
         android:id="@+id/progress_bar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
         android:layout_height="8dp"
-        android:progress="40"
+        android:layout_marginTop="10dp"
+        android:indeterminate="false"
         android:max="100"
-        android:progressTint="@color/yellow_img"
-        android:backgroundTint="@color/yellow_img"
-        app:layout_constraintTop_toBottomOf="@id/text_reading_progress"
+        android:progress="0"
+        android:progressDrawable="@drawable/bg_reading_progress"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="16dp"/>
-
-    <TextView
-        android:id="@+id/text_completed"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="✓ 2 completed"
-        android:textSize="14sp"
-        android:layout_marginTop="5dp"
-        android:textColor="@color/white"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/progress_bar" />
-
-    <TextView
-        android:id="@+id/text_remaining"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="🕒 3 remaining"
-        android:layout_marginTop="5dp"
-        android:textSize="14sp"
-        android:textColor="@color/white_70"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/progress_bar" />
+        app:layout_constraintTop_toBottomOf="@id/progressLabelsBottom"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

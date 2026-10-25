@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_disclaimer_surface"
+    android:padding="24dp">
+
+    <ImageView
+        android:id="@+id/ivUnlockAd"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@drawable/bg_unlock_ad_icon"
+        android:importantForAccessibility="no"
+        android:padding="18dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_video_ad"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvUnlockTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:fontFamily="@font/poppins_semibold"
+        android:gravity="center"
+        android:text="Unlock More Episodes"
+        android:textColor="@color/primary_txt"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivUnlockAd" />
+
+    <TextView
+        android:id="@+id/tvUnlockDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/poppins"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.2"
+        android:text="Watch a video ad to unlock the next 3 episodes for free."
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvUnlockTitle" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnWatchAd"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:minHeight="48dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:fontFamily="@font/poppins_semibold"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
+        android:text="Watch Video Ad"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        app:backgroundTint="@color/primary_brown"
+        app:cornerRadius="14dp"
+        app:rippleColor="#30FFFFFF"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvUnlockDescription" />
+
+    <TextView
+        android:id="@+id/btnMaybeLater"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minHeight="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/poppins"
+        android:gravity="center"
+        android:padding="12dp"
+        android:text="Maybe Later"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnWatchAd"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

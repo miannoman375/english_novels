@@ -9,6 +9,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.novels.book.stories.R
 import com.novels.book.stories.databinding.ActivityReadNovelScreenBinding
+import com.novels.book.stories.utils.Admobutils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -26,8 +27,11 @@ class ReadDownNovelScreen : BaseActivity() {
         setContentView(binding.root)
         ///// edge to edge
         setupEdgeToEdge(binding.root)
-        binding.toolBar.backBtn.setOnClickListener { finish() }
+        binding.toolBar.backBtn.setOnClickListener { Admobutils.handleClick(this, getString(R.string.INTERSID))
+        {finish() }}
 
+        ///// banner ad
+        Admobutils.BannerAd(this, getString(R.string.BANNERID))
         ///
         var file_path = intent.getStringExtra("path")
         var NovelName = intent.getStringExtra("name")
@@ -81,9 +85,9 @@ class ReadDownNovelScreen : BaseActivity() {
         val textSizeSeek = view.findViewById<SeekBar>(R.id.textSizeSeekBar)
         val lineSpacingSeek = view.findViewById<SeekBar>(R.id.lineSpacingSeekBar)
 
-        val close_button = view.findViewById<CardView>(R.id.close_bottom_btn)
+//        val close_button = view.findViewById<CardView>(R.id.close_bottom_btn)
 
-        close_button.setOnClickListener { bottomSheet.dismiss() }
+//        close_button.setOnClickListener { bottomSheet.dismiss() }
 
         // Default values
         textSizeSeek.progress = 18

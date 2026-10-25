@@ -9,12 +9,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
 import com.novels.book.stories.BuildConfig
 import com.novels.book.stories.R
 import com.novels.book.stories.databinding.FragmentSettingFragmentBinding
 import com.novels.book.stories.utils.Admobutils
+import com.novels.book.stories.utils.ReaderSettingsSheet
+import com.novels.book.stories.utils.RewardAdUtils
 
 class SettingFragment : Fragment() {
 
@@ -54,6 +57,9 @@ class SettingFragment : Fragment() {
                 { privacy_policy_fun(requireActivity()) }
             }
             optionShare.setOnClickListener {
+//                RewardAdUtils.showRewardAd(requireActivity())
+//                {
+//                    unlockNextEpisode()}
                 Admobutils.handleClick(requireActivity(), getString(R.string.INTERSID))
                 { share_app_fun(requireActivity()) }
             }
@@ -66,7 +72,16 @@ class SettingFragment : Fragment() {
 
             optionSugges.setOnClickListener { Admobutils.handleClick(requireActivity(), getString(R.string.INTERSID))
             { suggestion_fun(requireActivity()) }}
+
+            binding.optionReaderSettings.setOnClickListener {
+                ReaderSettingsSheet.show(requireContext())
+            }
         }
+    }
+
+    fun unlockNextEpisode()
+    {
+        Toast.makeText(requireActivity(), "Episode Unlocked!", Toast.LENGTH_SHORT).show()
     }
 
 
@@ -129,6 +144,9 @@ class SettingFragment : Fragment() {
         dialog.setContentView(R.layout.item_disclaim_layout)
         dialog.setCancelable(true)
         dialog.show()
+        dialog.window?.setBackgroundDrawableResource(
+            android.R.color.transparent
+        )
 
         (dialog.findViewById<View>(R.id.disc_close_button) as ConstraintLayout).setOnClickListener { view: View? -> dialog.dismiss() }
     }

@@ -46,6 +46,8 @@ class DownloadNovelsAdapter(val items: List<download_novel>, val activity: Activ
                 .into(binding.ivNovelCover)
             binding.tvNovelName.text = model.title
             binding.tvNovelAuthor.text = model.author
+            binding.tvCategName.text=model.category_name
+            binding.tvStatusText.text="${model.views}K"
 
             binding.ReadButton .setOnClickListener {
                 Admobutils.handleClick(activity, activity.getString(R.string.INTERSID))

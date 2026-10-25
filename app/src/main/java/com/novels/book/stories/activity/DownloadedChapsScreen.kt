@@ -2,6 +2,7 @@ package com.novels.book.stories.activity
 
 import android.os.Bundle
 import androidx.lifecycle.ViewModelProvider
+import com.novels.book.stories.R
 import com.novels.book.stories.View_mode.DownloadViewModell
 import com.novels.book.stories.adapters.DownChapsListAdapter
 import com.novels.book.stories.databinding.ActivityDownloadedChapsListScreenBinding
@@ -9,6 +10,7 @@ import com.novels.book.stories.repository.DownloadRepository
 import com.novels.book.stories.response_class.Response
 import com.novels.book.stories.room_db.App_Db
 import com.novels.book.stories.room_db.entity.download_chapter
+import com.novels.book.stories.utils.Admobutils
 import com.novels.book.stories.viewmodel_factory.DownViewModelFac
 
 class DownloadedChapsScreen : BaseActivity() {
@@ -25,8 +27,13 @@ class DownloadedChapsScreen : BaseActivity() {
         ///// edge to edge
         setupEdgeToEdge(binding.root)
 
+        ///// banner ad
+        Admobutils.BannerAd(this, getString(R.string.BANNERID))
+
+
         ///// back button
-        binding.toolbar.toolbarBackBtn.setOnClickListener { finish() }
+        binding.toolbar.toolbarBackBtn.setOnClickListener { Admobutils.handleClick(this, getString(R.string.INTERSID))
+        {finish() }}
 
         val id = intent.getIntExtra("id", 0)
         val name = intent.getStringExtra("name")

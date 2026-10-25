@@ -56,45 +56,52 @@ class DownloadsFragment : Fragment() {
         binding.rcvDown.adapter = adapter
 
 
-        viewmodel.getAllDownloads()
+//        viewmodel.getAllDownloads()
         init_observer()
     }
 
-    fun init_observer() {
-        viewmodel.downloadedLD.observe(viewLifecycleOwner)
-        {
-            when (it) {
+    private fun init_observer() {
+        viewmodel.downloadedLD.observe(viewLifecycleOwner) { response ->
+
+            when (response) {
                 is Response.Success -> {
-                    binding.loadingLayout.root.visibility= View.GONE
-                    val templist = it.data
-                    Log.d("down", templist.toString())
                     down_list.clear()
-                    templist?.forEach {
-                        down_list.add(it)
+
+                    response.data?.let {
+                        down_list.addAll(it)
                     }
-                    if (down_list.isEmpty())
-                    {
-                        binding.notFoundLayout.root.visibility= View.VISIBLE
-                        binding.rcvDown.visibility= View.GONE
-                    }
-                    else
-                    {
-                        binding.notFoundLayout.root.visibility= View.GONE
-                        binding.rcvDown.visibility= View.VISIBLE
-                    }
+
                     adapter.notifyDataSetChanged()
 
+                    binding.loadingLayout.root.visibility = View.GONE
+
+                    if (down_list.isEmpty()) {
+                        binding.rcvDown.visibility = View.GONE
+
+                        binding.notFoundLayout.notFText.text =
+                            "No downloads yet.\nDownload episodes to enjoy reading offline."
+
+                        binding.notFoundLayout.root.visibility = View.VISIBLE
+                    } else {
+                        binding.notFoundLayout.root.visibility = View.GONE
+                        binding.rcvDown.visibility = View.VISIBLE
+                    }
                 }
 
                 is Response.Loading -> {
-                    binding.loadingLayout.root.visibility= View.VISIBLE
-                    binding.notFoundLayout.root.visibility= View.GONE
-                    binding.rcvDown.visibility= View.GONE
+                    binding.loadingLayout.root.visibility = View.VISIBLE
+                    binding.notFoundLayout.root.visibility = View.GONE
+                    binding.rcvDown.visibility = View.GONE
                 }
+
                 is Response.Error -> {
-                    binding.loadingLayout.root.visibility= View.GONE
-                    binding.notFoundLayout.root.visibility= View.VISIBLE
-                    binding.rcvDown.visibility= View.GONE
+                    binding.loadingLayout.root.visibility = View.GONE
+                    binding.rcvDown.visibility = View.GONE
+
+                    binding.notFoundLayout.notFText.text =
+                        "Unable to load downloads.\nPlease try again."
+
+                    binding.notFoundLayout.root.visibility = View.VISIBLE
                 }
             }
         }

@@ -5,99 +5,86 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/gr_splash_screen">
+    android:background="@color/bg_screen">
 
-    <!-- Scrollable Content -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        android:layout_marginBottom="@dimen/_15px"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/startButton"
+        android:overScrollMode="never"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="16dp">
 
-            <!-- Top Spacer -->
-            <View
-                android:id="@+id/view"
-                android:layout_width="match_parent"
-                android:layout_height="120dp" />
-
-            <!-- Intro Image -->
-            <ImageView
-                android:id="@+id/ivIntro"
-                android:layout_width="match_parent"
-                android:layout_height="400dp"
-                android:src="@drawable/ob_img_3"
-                android:adjustViewBounds="true"
-                tools:ignore="ContentDescription"/>
-
-            <!-- Title -->
-            <TextView
-                android:id="@+id/tvBooksTitle"
-                style="@style/text_bold_font"
-                android:layout_width="match_parent"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/onboardingContent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_20px"
-                android:layout_marginTop="@dimen/_20px"
-                android:layout_marginEnd="@dimen/_20px"
-                android:gravity="center"
-                android:singleLine="true"
-                android:ellipsize="end"
-                android:text="@string/ob_title_1"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_25px" />
+                app:layout_constraintWidth_max="440dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintVertical_bias="0.45">
 
-            <!-- Description -->
-            <TextView
-                android:id="@+id/tvBookDesc"
-                style="@style/text_regular_font"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_20px"
-                android:layout_marginEnd="@dimen/_20px"
-                android:gravity="center"
-                android:text="@string/ob_disc_1"
-                android:lineSpacingExtra="@dimen/_5px"
-                android:textColor="@color/white_80"
-                android:textSize="@dimen/_17sp" />
+                <ImageView
+                    android:id="@+id/ivIntro"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintDimensionRatio="H,1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:src="@drawable/ob_img_1" />
 
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/tvBooksTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="@color/primary_txt"
+                    android:textSize="27sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/ivIntro"
+                    tools:text="Discover Your Next Story" />
+
+                <TextView
+                    android:id="@+id/tvBookDesc"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginHorizontal="8dp"
+                    android:fontFamily="@font/poppins"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:lineSpacingMultiplier="1.2"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="15sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvBooksTitle"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    tools:text="Explore Urdu novels across your favorite genres." />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
     </androidx.core.widget.NestedScrollView>
-
-    <!-- Fixed Bottom Button -->
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/startButton"
-        android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:layout_margin="10dp"
-        android:elevation="5dp"
-        android:background="@drawable/bg_round_accent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            style="@style/text_bold_font"
-            android:text="Start Reading"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:gravity="center"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

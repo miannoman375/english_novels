@@ -21,12 +21,19 @@ class ReaderViewModel(val repo: DownloadRepository, val context: Context) : View
     private val client = OkHttpClient()
     val chapterText = MutableLiveData<String>()
     val isLoading = MutableLiveData<Boolean>()
-
+    val errorMessage = MutableLiveData<String?>()
 
     suspend fun loadChapter(data: NovelDetails, position: Int) {
         isLoading.postValue(true)
+        errorMessage.postValue(null)
 
-        val episode = data.episodes[position]
+        val episode = data.episodes.getOrNull(position)
+        if (episode == null) {
+            errorMessage.postValue("Chapter not found.")
+            isLoading.postValue(false)
+            return
+        }
+
         val fileName = "${data.title}_${episode.title}.txt"
 
         val filePath = withContext(Dispatchers.IO) {
@@ -40,10 +47,19 @@ class ReaderViewModel(val repo: DownloadRepository, val context: Context) : View
             }
         }
 
-        filePath?.let {
-            val text = readFile(it)
+        if (filePath != null) {
+            val text = readFile(filePath)
             chapterText.postValue(text)
-            saveDownloaded(data, it, position)
+            saveDownloaded(data, filePath, position)
+            withContext(Dispatchers.IO) {
+                try {
+                    repo.markChapterRead(episode.id, data.id)
+                } catch (e: Exception) {
+                    // Ignore db errors
+                }
+            }
+        } else {
+            errorMessage.postValue("Failed to load chapter. Please check your internet connection.")
         }
 
         isLoading.postValue(false)

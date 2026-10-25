@@ -68,12 +68,12 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         ///// toolbar text
-        binding.toolBar.toolbarText.text=getString(R.string.app_name_short)
+//        binding.toolBar.toolbarText.text=getString(R.string.app_name_short)
 
-        /// shimmer
-        binding.shimmerLayout.startShimmer()
+//        / shimmer
+       /* binding.shimmerLayout.startShimmer()
         binding.MainLayout.visibility = View.GONE
-        binding.shimmerLayout.visibility = View.VISIBLE
+        binding.shimmerLayout.visibility = View.VISIBLE*/
 
         // init search adapters
         searchadapter = CategNovelListAdapter(search_list, requireActivity())
@@ -82,50 +82,92 @@ class HomeFragment : Fragment() {
         ///// Homeadapter
         HomeCategAdapter = HomeCategsAdapter(homeCategList, requireActivity())
         binding.rcvHomeCategs.adapter = HomeCategAdapter
-        init_observers()
-        viewmodel.load_home()
 
+        val currentState = viewmodel.homecategLD.value
+
+        setHomeLoading(currentState !is Response.Success)
+
+        init_observers()
         searchNovel()
+
+        if (
+            currentState !is Response.Success &&
+            currentState !is Response.Loading
+        ) {
+            viewmodel.load_home()
+        }
+
+//        init_observers()
+//        viewmodel.load_home()
+//
+//        searchNovel()
 
 
     }
 
-    fun init_observers() {
+//    fun init_observers() {
+//        viewmodel.homecategLD.observe(viewLifecycleOwner)
+//        {
+//            when (it) {
+//                is Response.Success -> {
+//                    val templist = it.data
+//                    homeCategList.clear()
+//                    templist?.forEach {
+//                        homeCategList.add(it)
+//                    }
+//                    HomeCategAdapter.notifyDataSetChanged()
+//                    binding.shimmerLayout.stopShimmer()
+//                    binding.MainLayout.visibility = View.VISIBLE
+//                    binding.shimmerLayout.visibility = View.GONE
+//                }
+//
+//                is Response.Loading -> {
+//                    binding.shimmerLayout.startShimmer()
+//                    binding.MainLayout.visibility = View.GONE
+//                    binding.shimmerLayout.visibility = View.VISIBLE
+//                }
+//
+//                is Response.Error -> {
+//                    Log.d("homeres", it.toString())
+//                    binding.shimmerLayout.stopShimmer()
+//                    binding.MainLayout.visibility = View.VISIBLE
+//                    binding.shimmerLayout.visibility = View.GONE
+//                }
+//            }
+//        }
+//
+//    }
 
-
-
-        viewmodel.homecategLD.observe(viewLifecycleOwner)
-        {
-            when (it) {
+    private fun init_observers() {
+        viewmodel.homecategLD.observe(viewLifecycleOwner) { response ->
+            when (response) {
                 is Response.Success -> {
-                    val templist = it.data
                     homeCategList.clear()
-                    templist?.forEach {
-                        homeCategList.add(it)
+
+                    response.data?.let {
+                        homeCategList.addAll(it)
                     }
+
                     HomeCategAdapter.notifyDataSetChanged()
-                    binding.shimmerLayout.stopShimmer()
-                    binding.MainLayout.visibility = View.VISIBLE
-                    binding.shimmerLayout.visibility = View.GONE
+                    setHomeLoading(false)
                 }
 
                 is Response.Loading -> {
-                    binding.shimmerLayout.startShimmer()
-                    binding.MainLayout.visibility = View.GONE
-                    binding.shimmerLayout.visibility = View.VISIBLE
+                    setHomeLoading(true)
                 }
 
                 is Response.Error -> {
-                    Log.d("res", it.toString())
-                    binding.shimmerLayout.stopShimmer()
-                    binding.MainLayout.visibility = View.VISIBLE
-                    binding.shimmerLayout.visibility = View.GONE
+                    setHomeLoading(false)
+
+                    Toast.makeText(
+                        requireContext(),
+                        "Unable to load novels. Please try again.",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         }
-
     }
-
 
     private fun hideKeyboard() {
         val v = requireActivity().currentFocus ?: return
@@ -178,69 +220,122 @@ class HomeFragment : Fragment() {
 
 
     fun searchNovel() {
-        binding.searchLayout.btnSearchSubmit.setOnClickListener {
-            Admobutils.handleClick(requireActivity(), getString(R.string.INTERSID))
-            {
-                if (binding.searchDataLayout.visibility == View.VISIBLE) {
-                    showHomeMode()
-                }
-                else{
-                    if (binding.searchLayout.etSearchInput.text.isEmpty()) {
-                        Toast.makeText(
-                            requireActivity(),
-                            "Please enter a valid query",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    } else {
-                        val search_q = binding.searchLayout.etSearchInput.text
-                        viewmodel.searchNovel(search_q.toString())
-                        showSearchMode()
-                        hideKeyboard()
-                    }
-                }
+        // Observe only once per Fragment view.
+        initSearchObservers()
 
+        binding.searchLayout.btnSearchSubmit.setOnClickListener {
+            if (binding.searchDataLayout.visibility == View.VISIBLE) {
+                showHomeMode()
+            } else {
+                submitSearch()
             }
         }
 
-        binding.searchLayout.etSearchInput.setOnEditorActionListener { v, actionId, event ->
+        binding.searchLayout.etSearchInput.setOnEditorActionListener {
+                _, actionId, _ ->
+
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                Admobutils.handleClick(requireActivity(), getString(R.string.INTERSID))
-                {
-                    val query = binding.searchLayout.etSearchInput.text.toString().trim()
-                    if (query.isNotEmpty()) {
-                        viewmodel.searchNovel(query)
-                        hideKeyboard()
-                        showSearchMode()
-                    } else {
-                        Toast.makeText(
-                            requireActivity(),
-                            "Please enter a valid query",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
-                }
+                submitSearch()
                 true
             } else {
                 false
             }
         }
-        initSearchObservers()
     }
 
+    private fun submitSearch() {
+        val query = binding.searchLayout.etSearchInput.text
+            ?.toString()
+            ?.trim()
+            .orEmpty()
+
+        if (query.isBlank()) {
+            binding.searchLayout.etSearchInput.error =
+                "Enter a novel or author name"
+
+            binding.searchLayout.etSearchInput.requestFocus()
+            return
+        }
+
+        // Keep a reference to this view, so a delayed ad callback
+        // cannot update a destroyed or recreated Fragment view.
+        val searchView = binding.root
+
+        Admobutils.handleClick(
+            requireActivity(),
+            getString(R.string.INTERSID)
+        ) {
+            if (isAdded && view === searchView) {
+                showSearchMode()
+                hideKeyboard()
+
+                // Reset previous results immediately.
+                binding.loadingLayout.root.visibility = View.VISIBLE
+                binding.notFoundLayout.root.visibility = View.GONE
+                binding.rcvSearchNovels.visibility = View.GONE
+
+                viewmodel.searchNovel(query)
+            }
+        }
+    }
 
     private fun showHomeMode() {
+        hideKeyboard()
+
         binding.rcvHomeCategs.visibility = View.VISIBLE
         binding.searchDataLayout.visibility = View.GONE
 
-        binding.searchLayout.etSearchInput.text?.clear()
-        binding.searchLayout.btnSearchSubmit.setImageResource(R.drawable.ic_search)
+        binding.searchLayout.etSearchInput.apply {
+            text?.clear()
+            error = null
+        }
+
+        binding.searchLayout.btnSearchSubmit.apply {
+            setImageResource(R.drawable.ic_search)
+            contentDescription = "Search novels"
+        }
     }
 
     private fun showSearchMode() {
         binding.rcvHomeCategs.visibility = View.GONE
         binding.searchDataLayout.visibility = View.VISIBLE
 
-        binding.searchLayout.btnSearchSubmit.setImageResource(R.drawable.ic_close)
+        binding.searchLayout.btnSearchSubmit.apply {
+            setImageResource(R.drawable.ic_close)
+            contentDescription = "Close search results"
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        if (binding.shimmerLayout.visibility == View.VISIBLE) {
+            binding.shimmerLayout.startShimmer()
+        }
+    }
+
+    override fun onPause() {
+        binding.shimmerLayout.stopShimmer()
+        super.onPause()
+    }
+
+
+    private fun setHomeLoading(loading: Boolean) {
+        val showShimmer = loading && homeCategList.isEmpty()
+
+        binding.MainLayout.visibility =
+            if (showShimmer) View.GONE else View.VISIBLE
+
+        binding.shimmerLayout.visibility =
+            if (showShimmer) View.VISIBLE else View.GONE
+
+        if (showShimmer) {
+            if (isResumed) {
+                binding.shimmerLayout.startShimmer()
+            }
+        } else {
+            binding.shimmerLayout.stopShimmer()
+        }
     }
 
 }

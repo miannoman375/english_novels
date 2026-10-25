@@ -1,429 +1,442 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/bg_screen">
 
-    <include android:id="@+id/toolbar"
-        layout="@layout/item_toolbar_fragments"/>
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/card_options"
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/item_toolbar_fragments"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="5dp"
-        android:backgroundTint="@color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/settingsScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingVertical="8dp">
+            android:paddingHorizontal="18dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="24dp">
 
+            <!-- Centered content with a maximum width on tablets -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/option_disclaimer"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
-
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/icon_disclaimer"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_margin="15dp"
-                    app:cardCornerRadius="20dp"
-                    android:backgroundTint="@color/accent_color_50"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" >
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_disclaimer"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/accent_color" />
-                </androidx.cardview.widget.CardView>
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="Disclaimer"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginStart="16dp"
-                    app:layout_constraintStart_toEndOf="@id/icon_disclaimer"
-                    app:layout_constraintEnd_toStartOf="@id/arrow_disclaimer"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-
-                <ImageView
-                    android:id="@+id/arrow_disclaimer"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:padding="5dp"
-                    android:layout_marginEnd="16dp"
-                    android:src="@drawable/ic_next_arrow"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:tint="@color/black_50" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="20dp"
-                android:background="#EEEEEE" />
-
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/option_rate"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
-
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/icon_rate"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_margin="15dp"
-                    app:cardCornerRadius="20dp"
-                    android:backgroundTint="@color/accent_color_50"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" >
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_rateus"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/accent_color" />
-                </androidx.cardview.widget.CardView>
-
-
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="Rate App"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginStart="16dp"
-                    app:layout_constraintStart_toEndOf="@id/icon_rate"
-                    app:layout_constraintEnd_toStartOf="@id/arrow_rate"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-
-                <ImageView
-                    android:id="@+id/arrow_rate"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:padding="5dp"
-                    android:layout_marginEnd="16dp"
-                    android:src="@drawable/ic_next_arrow"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:tint="@color/black_50"/>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="20dp"
-                android:background="#EEEEEE" />
-
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/option_privacy"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/icon_privacy"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_margin="15dp"
-                    app:cardCornerRadius="20dp"
-                    android:backgroundTint="@color/accent_color_50"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" >
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_privacy"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/accent_color" />
-                </androidx.cardview.widget.CardView>
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="Privacy Policy"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginStart="16dp"
-                    app:layout_constraintStart_toEndOf="@id/icon_privacy"
-                    app:layout_constraintEnd_toStartOf="@id/arrow_privacy"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-
-                <ImageView
-                    android:id="@+id/arrow_privacy"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:padding="5dp"
-                    android:layout_marginEnd="16dp"
-                    android:src="@drawable/ic_next_arrow"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:tint="@color/black_50" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="20dp"
-                android:background="#EEEEEE" />
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/option_share"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackground">
-
-            <androidx.cardview.widget.CardView
-                android:id="@+id/icon_share"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_margin="15dp"
-                app:cardCornerRadius="20dp"
-                android:backgroundTint="@color/accent_color_50"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" >
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_share_app"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/accent_color" />
-            </androidx.cardview.widget.CardView>
-
-            <TextView
+                android:id="@+id/settingsContent"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Share App"
-                android:textSize="16sp"
-                android:textColor="@color/black"
-                android:layout_marginStart="16dp"
-                app:layout_constraintStart_toEndOf="@id/icon_share"
-                app:layout_constraintEnd_toStartOf="@id/arrow_share"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
-
-
-            <ImageView
-                android:id="@+id/arrow_share"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
-                android:padding="5dp"
-                android:layout_marginEnd="16dp"
-                android:src="@drawable/ic_next_arrow"
+                app:layout_constraintWidth_max="640dp"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:tint="@color/black_50" />
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <TextView
+                    android:id="@+id/tvReadingHeading"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="Reading Preferences"
+                    android:textColor="@color/primary_txt"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_reader_settings"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/stroke_soft"
+                    app:strokeWidth="1dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvReadingHeading">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/option_reader_settings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="88dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="14dp">
+
+                        <ImageView
+                            android:id="@+id/icon_reader_settings"
+                            style="@style/NovelSettingsIcon"
+                            android:src="@drawable/ic_reader_preferences"
+                            app:tint="@color/primary_brown"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tvReaderSettingsTitle"
+                            style="@style/NovelSettingsText"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:text="Reader Settings"
+                            app:layout_constraintStart_toEndOf="@id/icon_reader_settings"
+                            app:layout_constraintEnd_toStartOf="@id/arrow_reader_settings"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toTopOf="@id/tvReaderSettingsSummary"
+                            app:layout_constraintVertical_chainStyle="packed" />
+
+                        <TextView
+                            android:id="@+id/tvReaderSettingsSummary"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:fontFamily="@font/poppins"
+                            android:text="Theme, alignment, font size and spacing"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp"
+                            app:layout_constraintStart_toStartOf="@id/tvReaderSettingsTitle"
+                            app:layout_constraintEnd_toEndOf="@id/tvReaderSettingsTitle"
+                            app:layout_constraintTop_toBottomOf="@id/tvReaderSettingsTitle"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+
+                        <ImageView
+                            android:id="@+id/arrow_reader_settings"
+                            style="@style/NovelSettingsArrow"
+                            app:tint="@color/text_secondary"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/tvAppHeading"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="Support &amp; Information"
+                    android:textColor="@color/primary_txt"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/card_reader_settings" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_options"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/stroke_soft"
+                    app:strokeWidth="1dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvAppHeading">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <!-- Disclaimer -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/option_disclaimer"
+                            style="@style/NovelSettingsRow"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <ImageView
+                                android:id="@+id/icon_disclaimer"
+                                style="@style/NovelSettingsIcon"
+                                android:src="@drawable/ic_disclaimer"
+                                app:tint="@color/primary_brown"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <TextView
+                                style="@style/NovelSettingsText"
+                                android:text="Disclaimer"
+                                app:layout_constraintStart_toEndOf="@id/icon_disclaimer"
+                                app:layout_constraintEnd_toStartOf="@id/arrow_disclaimer"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/arrow_disclaimer"
+                                style="@style/NovelSettingsArrow"
+                                app:tint="@color/text_secondary"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:id="@+id/dividerDisclaimer"
+                            style="@style/NovelSettingsDivider"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/option_disclaimer" />
+
+                        <!-- Rate App -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/option_rate"
+                            style="@style/NovelSettingsRow"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/dividerDisclaimer">
+
+                            <ImageView
+                                android:id="@+id/icon_rate"
+                                style="@style/NovelSettingsIcon"
+                                android:src="@drawable/ic_rateus"
+                                app:tint="@color/primary_brown"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <TextView
+                                style="@style/NovelSettingsText"
+                                android:text="Rate App"
+                                app:layout_constraintStart_toEndOf="@id/icon_rate"
+                                app:layout_constraintEnd_toStartOf="@id/arrow_rate"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/arrow_rate"
+                                style="@style/NovelSettingsArrow"
+                                app:tint="@color/text_secondary"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:id="@+id/dividerRate"
+                            style="@style/NovelSettingsDivider"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/option_rate" />
+
+                        <!-- Privacy -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/option_privacy"
+                            style="@style/NovelSettingsRow"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/dividerRate">
+
+                            <ImageView
+                                android:id="@+id/icon_privacy"
+                                style="@style/NovelSettingsIcon"
+                                android:src="@drawable/ic_privacy"
+                                app:tint="@color/primary_brown"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <TextView
+                                style="@style/NovelSettingsText"
+                                android:text="Privacy Policy"
+                                app:layout_constraintStart_toEndOf="@id/icon_privacy"
+                                app:layout_constraintEnd_toStartOf="@id/arrow_privacy"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/arrow_privacy"
+                                style="@style/NovelSettingsArrow"
+                                app:tint="@color/text_secondary"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:id="@+id/dividerPrivacy"
+                            style="@style/NovelSettingsDivider"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/option_privacy" />
+
+                        <!-- Share -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/option_share"
+                            style="@style/NovelSettingsRow"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/dividerPrivacy">
+
+                            <ImageView
+                                android:id="@+id/icon_share"
+                                style="@style/NovelSettingsIcon"
+                                android:src="@drawable/ic_share_app"
+                                app:tint="@color/primary_brown"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <TextView
+                                style="@style/NovelSettingsText"
+                                android:text="Share App"
+                                app:layout_constraintStart_toEndOf="@id/icon_share"
+                                app:layout_constraintEnd_toStartOf="@id/arrow_share"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/arrow_share"
+                                style="@style/NovelSettingsArrow"
+                                app:tint="@color/text_secondary"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:id="@+id/dividerShare"
+                            style="@style/NovelSettingsDivider"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/option_share" />
+
+                        <!-- More Apps -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/option_moreapp"
+                            style="@style/NovelSettingsRow"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/dividerShare">
+
+                            <ImageView
+                                android:id="@+id/icon_moreapp"
+                                style="@style/NovelSettingsIcon"
+                                android:src="@drawable/ic_more_apps"
+                                app:tint="@color/primary_brown"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <TextView
+                                style="@style/NovelSettingsText"
+                                android:text="More Apps"
+                                app:layout_constraintStart_toEndOf="@id/icon_moreapp"
+                                app:layout_constraintEnd_toStartOf="@id/arrow_moreapp"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/arrow_moreapp"
+                                style="@style/NovelSettingsArrow"
+                                app:tint="@color/text_secondary"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <View
+                            android:id="@+id/dividerMore"
+                            style="@style/NovelSettingsDivider"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/option_moreapp" />
+
+                        <!-- Suggest -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/option_sugges"
+                            style="@style/NovelSettingsRow"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@id/dividerMore"
+                            app:layout_constraintBottom_toBottomOf="parent">
+
+                            <ImageView
+                                android:id="@+id/icon_sugges"
+                                style="@style/NovelSettingsIcon"
+                                android:src="@drawable/ic_suggestion"
+                                app:tint="@color/primary_brown"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <TextView
+                                style="@style/NovelSettingsText"
+                                android:text="Suggest a Novel"
+                                app:layout_constraintStart_toEndOf="@id/icon_sugges"
+                                app:layout_constraintEnd_toStartOf="@id/arrow_sugges"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                            <ImageView
+                                android:id="@+id/arrow_sugges"
+                                style="@style/NovelSettingsArrow"
+                                app:tint="@color/text_secondary"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintBottom_toBottomOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Keep FrameLayout for the existing ad integration -->
+                <FrameLayout
+                    android:id="@+id/fl_native_ad"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/card_options" />
+
+                <TextView
+                    android:id="@+id/tv_version"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins"
+                    android:gravity="center"
+                    android:text="Novel Reader App v1.0.0"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/fl_native_ad"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="20dp"
-                android:background="#EEEEEE" />
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/option_moreapp"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
 
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/icon_moreapp"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_margin="15dp"
-                    app:cardCornerRadius="20dp"
-                    android:backgroundTint="@color/accent_color_50"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" >
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_more_apps"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/accent_color" />
-                </androidx.cardview.widget.CardView>
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="More Apps"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginStart="16dp"
-                    app:layout_constraintStart_toEndOf="@id/icon_moreapp"
-                    app:layout_constraintEnd_toStartOf="@id/arrow_moreapp"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-
-                <ImageView
-                    android:id="@+id/arrow_moreapp"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:padding="5dp"
-                    android:layout_marginEnd="16dp"
-                    android:src="@drawable/ic_next_arrow"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:tint="@color/black_50" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="20dp"
-                android:background="#EEEEEE" />
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/option_sugges"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="?attr/selectableItemBackground">
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/icon_sugges"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_margin="15dp"
-                    app:cardCornerRadius="20dp"
-                    android:backgroundTint="@color/accent_color_50"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" >
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_suggestion"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/accent_color" />
-                </androidx.cardview.widget.CardView>
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="Suggest a Novel"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginStart="16dp"
-                    app:layout_constraintStart_toEndOf="@id/icon_sugges"
-                    app:layout_constraintEnd_toStartOf="@id/arrow_sugges"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-
-                <ImageView
-                    android:id="@+id/arrow_sugges"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
-                    android:padding="5dp"
-                    android:layout_marginEnd="16dp"
-                    android:src="@drawable/ic_next_arrow"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:tint="@color/black_50" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <FrameLayout
-        android:id="@+id/fl_native_ad"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="10dp"
-        android:layout_marginVertical="5dp"
-        app:layout_constraintTop_toBottomOf="@+id/card_options"
-        app:layout_constraintBottom_toTopOf="@+id/tv_version"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-    <TextView
-        android:id="@+id/tv_version"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="Novel Reader App v1.0.0"
-        android:textColor="@color/text_gray"
-        android:textSize="12sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

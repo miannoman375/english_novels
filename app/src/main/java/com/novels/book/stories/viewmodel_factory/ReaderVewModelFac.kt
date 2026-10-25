@@ -12,6 +12,6 @@ class ReaderVewModelFac(
 ) : ViewModelProvider.Factory {
 
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return ReaderViewModel(repo, ctx) as T
+        return ReaderViewModel(repo, ctx.applicationContext) as T
     }
 }

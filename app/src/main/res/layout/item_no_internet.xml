@@ -1,61 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="28dp">
 
     <ImageView
         android:id="@+id/img_no_internet"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:scaleType="fitXY"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
         android:src="@drawable/ic_no_internet"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="@color/primary_brown"
+        app:layout_constraintWidth_percent="0.35"
+        app:layout_constraintWidth_max="120dp"
+        app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/accent_color" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/text_no_internet"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:text="No Interent"
-        android:textColor="@color/accent_color"
-        android:gravity="center"
-        android:textSize="18sp"
+        android:layout_marginTop="18dp"
         android:fontFamily="@font/poppins_semibold"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center"
+        android:text="No Internet Connection"
+        android:textColor="@color/primary_txt"
+        android:textSize="18sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/img_no_internet" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/img_no_internet" />
 
     <TextView
         android:id="@+id/text_retry"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:text="Please Check Your Internet Connection and Try Again"
-        android:textColor="@color/accent_color"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/poppins"
         android:gravity="center"
-        android:textSize="16sp"
-        android:fontFamily="@font/poppins_medium"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:lineSpacingMultiplier="1.2"
+        android:text="Please check your internet connection and try again."
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        app:layout_constraintWidth_max="360dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/text_no_internet" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_no_internet" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/retry_btn"
-        android:layout_width="180dp"
-        android:layout_height="60dp"
-        android:layout_marginVertical="10dp"
-        android:backgroundTint="@color/accent_color"
-        android:text="Retry"
-        android:theme="@style/Widget.Material3.Button.ElevatedButton"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/text_retry"
-        app:layout_constraintStart_toStartOf="@+id/text_retry"
-        app:layout_constraintTop_toBottomOf="@+id/text_retry" />
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:minWidth="0dp"
+        android:minHeight="48dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:fontFamily="@font/poppins_semibold"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="12dp"
+        android:text="Try Again"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        app:backgroundTint="@color/primary_brown"
+        app:cornerRadius="14dp"
+        app:rippleColor="#30FFFFFF"
+        app:layout_constraintWidth_percent="0.65"
+        app:layout_constraintWidth_max="200dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_retry"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

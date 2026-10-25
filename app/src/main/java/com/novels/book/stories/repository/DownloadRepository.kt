@@ -28,4 +28,16 @@ class DownloadRepository(private val down_dao: download_dao) {
         return down_dao.get_all_chaps(id)
     }
 
+    suspend fun markChapterRead(chapterId: Int, novId: Int) {
+        down_dao.add_chap_read(read_chapter(chapterId = chapterId, novId = novId))
+    }
+
+    suspend fun isChapterRead(chapterId: Int): Boolean {
+        return down_dao.cehck_read(chapterId) != null
+    }
+
+    suspend fun getReadChapters(novId: Int): List<read_chapter> {
+        return down_dao.get_read_chaps(novId)
+    }
+
 }

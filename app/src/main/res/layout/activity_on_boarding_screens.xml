@@ -2,90 +2,98 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/accent_color_orange">
+    android:background="@color/bg_screen">
 
-    <!-- ViewPager -->
+    <TextView
+        android:id="@+id/btnSkip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:minHeight="48dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/poppins"
+        android:gravity="center"
+        android:paddingHorizontal="16dp"
+        android:text="Skip"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/vpScreen"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnSkip"
         app:layout_constraintBottom_toTopOf="@id/clBTN"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Bottom Section -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/clBTN"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_24sp"
-        android:layout_marginEnd="@dimen/_24sp"
-        android:layout_marginBottom="@dimen/_24sp"
-        app:layout_constraintBottom_toTopOf="@id/lineRectangle1329"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintWidth_max="480dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
 
-        <!-- Dots Indicator -->
         <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
             android:id="@+id/dotsIndicator"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:dotsColor="@color/non_select_dot"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            app:dotsColor="#DED2C4"
             app:dotsCornerRadius="8dp"
-            app:dotsSize="12dp"
-            app:dotsSpacing="4dp"
-            app:dotsWidthFactor="2.5"
+            app:dotsSize="8dp"
+            app:dotsSpacing="5dp"
+            app:dotsWidthFactor="2.8"
             app:progressMode="true"
-            app:selectedDotColor="@color/white" />
-
-        <!-- Next Button -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/btnNext"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_round_white"
-            android:gravity="center"
-            android:letterSpacing="0.04"
-            android:minWidth="@dimen/_120px"
-            android:text="Next"
-            android:textAllCaps="true"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:selectedDotColor="@color/primary_brown"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="1.0"
-            tools:text="NEXT">
+            app:layout_constraintBottom_toTopOf="@id/btnNext" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/btnNext"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="54dp"
+            android:background="@drawable/bg_onboarding_button"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dotsIndicator"
+            app:layout_constraintBottom_toBottomOf="parent">
 
             <TextView
-                style="@style/text_bold_font"
-                android:layout_width="match_parent"
+                android:id="@+id/tvNext"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="15dp"
                 android:text="Next"
-                android:layout_marginVertical="8dp"
-                android:textColor="@color/black"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!-- Bottom Line Indicator -->
-    <View
-        android:id="@+id/lineRectangle1329"
-        android:layout_width="@dimen/_100px"
-        android:layout_height="@dimen/_5px"
-        android:background="@drawable/ln_detail_line"
-        android:layout_marginBottom="@dimen/_20px"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

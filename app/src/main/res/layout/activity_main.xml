@@ -24,7 +24,11 @@
         app:layout_constraintTop_toBottomOf="@+id/frame_view"
         app:layout_constraintBottom_toTopOf="@+id/bottom_navig"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent">
+        <include android:id="@+id/banner_placeholder"
+            layout="@layout/item_banner_ad_placeholder"
+            android:visibility="gone"/>
+    </FrameLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navig"
@@ -36,7 +40,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:background="@color/white"
+        android:background="@color/primary_bg"
         app:menu="@menu/home_main_menu" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -12,7 +12,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.navigation.NavController
 import com.google.android.material.button.MaterialButton
 import com.novels.book.stories.R
 import com.novels.book.stories.databinding.ActivityMainBinding
@@ -27,7 +26,6 @@ import com.novels.book.stories.utils.NoInternet
 class MainActivity : BaseActivity() {
 
     lateinit var binding: ActivityMainBinding
-    lateinit var navControler: NavController
 
     private lateinit var networkUtils: NoInternet
     
@@ -52,12 +50,15 @@ class MainActivity : BaseActivity() {
     }
 
 
+    private var navigationRequestId = 0
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ///// edge to edge
-        setupEdgeToEdge(binding.root)
+        setupMainActivityEdgeToEdge(binding.root)
 
         //// banner ad
         Admobutils.BannerAd(this@MainActivity, getString(R.string.BANNERID))
@@ -72,46 +73,127 @@ class MainActivity : BaseActivity() {
             )
         //// notification
         askNotificationPermission()
-        switchFragment { getHomeFragment() }
+        restoreFragments()
+
+        if (activeFragment == null) {
+            switchFragment { getHomeFragment() }
+        }
 
 
+//        val onBackPressedCallback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
+//            override fun handleOnBackPressed() {
+//                when (activeFragment) {
+//                    is HomeFragment -> {
+//                        exitdialog()
+//                    }
+//
+//                    else -> {
+//                        binding.bottomNavig.selectedItemId = R.id.explore_id
+//                    }
+//                }
+//            }
+//        }
+//        onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
+        val onBackPressedCallback = object : OnBackPressedCallback(true) {
 
-        val onBackPressedCallback: OnBackPressedCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                when (activeFragment) {
-                    is HomeFragment -> {
-                        exitdialog()
-                    }
+                if (activeFragment is HomeFragment) {
+                    exitdialog()
+                } else {
+                    // Pehle Home open karo.
 
-                    else -> {
+                        // Cancel any older pending navigation callback.
+                        navigationRequestId++
+
+                        switchFragment { getHomeFragment() }
                         binding.bottomNavig.selectedItemId = R.id.explore_id
-                    }
+
                 }
             }
         }
-        onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
+
+        onBackPressedDispatcher.addCallback(
+            this,
+            onBackPressedCallback
+        )
 
         setupBottomNavigation()
 
     }
 
 
+//    private fun setupBottomNavigation() {
+//        binding.bottomNavig.setOnItemSelectedListener { item ->
+//            Admobutils.handleClick(this@MainActivity, getString(R.string.INTERSID)) {
+//                when (item.itemId) {
+//                    R.id.explore_id -> switchFragment { getHomeFragment() }
+//                    R.id.library_id -> switchFragment { getLibraryFragment() }
+//                    R.id.favourite_id -> switchFragment { getFavFragment() }
+//                    R.id.download_id -> switchFragment { getDownloadFragment() }
+//                    R.id.setting_id -> switchFragment { getSettingFragment() }
+//                }
+//            }
+//
+//            true
+//        }
+//    }
+
+
     private fun setupBottomNavigation() {
         binding.bottomNavig.setOnItemSelectedListener { item ->
-            Admobutils.handleClick(this@MainActivity, getString(R.string.INTERSID)) {
-                when (item.itemId) {
-                    R.id.explore_id -> switchFragment { getHomeFragment() }
-                    R.id.library_id -> switchFragment { getLibraryFragment() }
-                    R.id.favourite_id -> switchFragment { getFavFragment() }
-                    R.id.download_id -> switchFragment { getDownloadFragment() }
-                    R.id.setting_id -> switchFragment { getSettingFragment() }
+
+            val targetId = item.itemId
+
+            val fragmentProvider: () -> Fragment = when (targetId) {
+                R.id.explore_id -> ({ getHomeFragment() })
+                R.id.library_id -> ({ getLibraryFragment() })
+                R.id.favourite_id -> ({ getFavFragment() })
+                R.id.download_id -> ({ getDownloadFragment() })
+                R.id.setting_id -> ({ getSettingFragment() })
+
+                else -> return@setOnItemSelectedListener false
+            }
+
+            // Latest tap invalidates any older pending ad callback.
+            navigationRequestId++
+            val currentRequest = navigationRequestId
+
+            val alreadyActive = when (targetId) {
+                R.id.explore_id -> activeFragment is HomeFragment
+                R.id.library_id -> activeFragment is CategoriesFragment
+                R.id.favourite_id -> activeFragment is FavFragment
+                R.id.download_id -> activeFragment is DownloadsFragment
+                R.id.setting_id -> activeFragment is SettingFragment
+                else -> false
+            }
+
+            if (alreadyActive) {
+                return@setOnItemSelectedListener true
+            }
+
+            Admobutils.handleClick(
+                this@MainActivity,
+                getString(R.string.INTERSID)
+            ) {
+                runOnUiThread {
+                    if (
+                        currentRequest == navigationRequestId &&
+                        !isFinishing &&
+                        !isDestroyed &&
+                        !supportFragmentManager.isStateSaved
+                    ) {
+                        switchFragment(fragmentProvider)
+                    }
                 }
             }
 
             true
         }
-    }
 
+        binding.bottomNavig.setOnItemReselectedListener {
+            // No extra action on repeated taps.
+        }
+    }
     // ✅ Get or create fragments (lazy initialization)
     private fun getHomeFragment(): HomeFragment {
         if (homeFragment == null) {
@@ -150,23 +232,59 @@ class MainActivity : BaseActivity() {
     }
 
     // ✅ CRITICAL: Use show/hide instead of replace
-    private fun switchFragment(fragmentProvider: () -> Fragment) {
-        val newFragment = fragmentProvider()
-        if (newFragment == activeFragment) return
-        val transaction = supportFragmentManager.beginTransaction()
-        activeFragment?.let { transaction.hide(it) }
-        if (newFragment.isAdded) {
-            transaction.show(newFragment)
-        } else {
-            transaction.add(R.id.frame_view, newFragment, newFragment.javaClass.simpleName)
+    private fun switchFragment(
+        fragmentProvider: () -> Fragment
+    ) {
+        val manager = supportFragmentManager
+
+        if (isFinishing || isDestroyed || manager.isStateSaved) {
+            return
         }
-        transaction.commitNow()
+
+        val newFragment = fragmentProvider()
+
+        if (newFragment === activeFragment) return
+
+        manager.beginTransaction().apply {
+            setReorderingAllowed(true)
+
+            activeFragment?.let { current ->
+                hide(current)
+
+                setMaxLifecycle(
+                    current,
+                    androidx.lifecycle.Lifecycle.State.STARTED
+                )
+            }
+
+            if (newFragment.isAdded) {
+                show(newFragment)
+            } else {
+                add(
+                    R.id.frame_view,
+                    newFragment,
+                    newFragment.javaClass.simpleName
+                )
+            }
+
+            setMaxLifecycle(
+                newFragment,
+                androidx.lifecycle.Lifecycle.State.RESUMED
+            )
+
+            setPrimaryNavigationFragment(newFragment)
+
+            // This function runs from main-thread UI callbacks.
+            commitNow()
+        }
+
         activeFragment = newFragment
     }
 
 
     fun exitdialog() {
         val dialog = Dialog(this@MainActivity, R.style.rounddialog)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         dialog.setContentView(R.layout.layout_exit_dialog)
         dialog.setCancelable(true)
         dialog.show()
@@ -204,6 +322,34 @@ class MainActivity : BaseActivity() {
     override fun onStop() {
         networkUtils.unregisterNetworkListener()
         super.onStop()
+    }
+
+    private fun restoreFragments() {
+        val manager = supportFragmentManager
+
+        homeFragment = manager.findFragmentByTag(
+            HomeFragment::class.java.simpleName
+        ) as? HomeFragment
+
+        libraryFragment = manager.findFragmentByTag(
+            CategoriesFragment::class.java.simpleName
+        ) as? CategoriesFragment
+
+        favFragment = manager.findFragmentByTag(
+            FavFragment::class.java.simpleName
+        ) as? FavFragment
+
+        downloadFragment = manager.findFragmentByTag(
+            DownloadsFragment::class.java.simpleName
+        ) as? DownloadsFragment
+
+        settingFragment = manager.findFragmentByTag(
+            SettingFragment::class.java.simpleName
+        ) as? SettingFragment
+
+        activeFragment = manager.fragments.firstOrNull {
+            it.id == R.id.frame_view && !it.isHidden
+        }
     }
 
 

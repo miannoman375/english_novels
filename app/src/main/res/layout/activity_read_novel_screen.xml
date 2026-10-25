@@ -48,6 +48,7 @@
                         android:layout_margin="12sp"
                         android:fontFamily="@font/jameelnori"
                         android:gravity="center_horizontal"
+                        android:textColor="@color/primary_txt"
                         android:lineSpacingMultiplier="1.1"
                         android:text=""
                         android:textSize="20sp"
@@ -69,7 +70,11 @@
             app:layout_constraintBottom_toTopOf="@+id/chapter_button_layout"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/content_layout" />
+            app:layout_constraintTop_toBottomOf="@+id/content_layout" >
+            <include android:id="@+id/banner_placeholder"
+                layout="@layout/item_banner_ad_placeholder"
+                android:visibility="gone"/>
+        </FrameLayout>
 
         <LinearLayout
             android:id="@+id/chapter_button_layout"
@@ -89,7 +94,6 @@
                 android:layout_marginHorizontal="@dimen/_30px"
                 android:layout_weight="1"
                 android:background="@drawable/bg_round_accent"
-                android:elevation="4dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -99,7 +103,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Prev"
-                    android:textColor="@color/white"
+                    android:textColor="@color/primary_brown"
                     android:textSize="20sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -115,7 +119,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/white" />
+                    app:tint="@color/primary_brown" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -127,7 +131,6 @@
                 android:layout_marginHorizontal="@dimen/_30px"
                 android:layout_weight="1"
                 android:background="@drawable/bg_round_accent"
-                android:elevation="4dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -137,7 +140,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Next"
-                    android:textColor="@color/white"
+                    android:textColor="@color/primary_brown"
                     android:textSize="20sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -153,7 +156,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/white" />
+                    app:tint="@color/primary_brown" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </LinearLayout>

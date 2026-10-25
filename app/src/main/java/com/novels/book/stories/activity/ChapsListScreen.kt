@@ -1,10 +1,14 @@
 package com.novels.book.stories.activity
 
+import android.app.Dialog
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModelProvider
 import com.novels.book.stories.R
@@ -19,6 +23,8 @@ import com.novels.book.stories.response_class.Response
 import com.novels.book.stories.room_db.App_Db
 import com.novels.book.stories.room_db.entity.download_chapter
 import com.novels.book.stories.utils.Admobutils
+import com.novels.book.stories.utils.PrefUtils
+import com.novels.book.stories.utils.RewardAdUtils
 import com.novels.book.stories.viewmodel_factory.DownViewModelFac
 
 class ChapsListScreen : BaseActivity() , EpisodeClickListner {
@@ -99,15 +105,58 @@ class ChapsListScreen : BaseActivity() , EpisodeClickListner {
     }
 
     override fun onEpisodeClick(position: Int) {
-        Admobutils.handleClick(this, getString(R.string.INTERSID))
-        {
-            val intent = Intent(this@ChapsListScreen, ReadNovelScreen::class.java)
-            intent.putExtra("position", position)
-            intent.putExtra("novel", model_data)
-            startActivity(intent)
+        val unlockedUntil = PrefUtils.getUnlockedUntil(this, model_data.id)
+        if (position <= unlockedUntil) {
+            OpenReadScreen(position)
+        } else {
+            RewardAdUtils.checkAndShow(this,
+                onAdReady = {
+                    showUnlockDialog(position)
+                },
+                onAdNotAvailable = {
+                    OpenReadScreen(position)
+                }
+            )
         }
+
     }
 
+    fun OpenReadScreen(position: Int)
+    {
+        val intent = Intent(this@ChapsListScreen, ReadNovelScreen::class.java)
+        intent.putExtra("position", position)
+        intent.putExtra("novel", model_data)
+        startActivity(intent)
+    }
+
+    private fun showUnlockDialog(position: Int) {
+        val dialog = Dialog(this, R.style.rounddialog)
+        dialog.window?.setBackgroundDrawableResource(
+            android.R.color.transparent
+        )
+        dialog.setContentView(R.layout.item_watch_ad_dialog)
+
+        dialog.findViewById<Button>(R.id.btnWatchAd).setOnClickListener {
+            dialog.dismiss()
+            RewardAdUtils.showRewardAd(
+                this,
+                onRewardEarned = {
+                    val current = PrefUtils.getUnlockedUntil(this, model_data.id)
+                    val newLimit = maxOf(current, position + 2)
+                    PrefUtils.setUnlockedUntil(this, model_data.id, newLimit)
+                },
+                onNavigateNext = {
+                    OpenReadScreen(position) // ✅ NOW opens AFTER ad dismiss
+                }
+            )
+        }
+
+        dialog.findViewById<TextView>(R.id.btnMaybeLater).setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
 
     fun init_observers() {
         viewmodel.chapDownLD.observe(this@ChapsListScreen)
@@ -129,8 +178,9 @@ class ChapsListScreen : BaseActivity() , EpisodeClickListner {
                     binding.progressLayout.progressBar.max=total_count
                     binding.progressLayout.progressBar.progress=down_count
                     binding.progressLayout.textPercentage.text = "$percent%"
-                    binding.progressLayout.textCompleted.text = "✓ $down_count completed"
-                    binding.progressLayout.textRemaining.text = "\uD83D\uDD52 $remaining remaining"
+                    binding.progressLayout.textCompleted.text = down_count.toString()
+                    binding.progressLayout.tvChapsCount.text = total_count.toString()
+                    binding.progressLayout.textRemaining.text = remaining.toString()
                 }
 
                 is Response.Error -> {}

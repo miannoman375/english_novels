@@ -13,6 +13,25 @@
     <color name="black_10">#1a000000</color>
 
     <color name="black_bg">#A0000000</color>
+    <color name="primary_bg">#FFF8F0</color>
+    <color name="bottom_bg">#1b2233</color>
+    <color name="slider_bg">#4b5563</color>
+    <color name="stroke_soft">#EFE0D0</color>
+    <color name="text_secondary">#7A6A5C</color>
+    <color name="primary_txt">#2B2118</color>
+    <color name="primary_btn_bg">#ff6d00</color>
+    <color name="toolbar_stroke">#4DFFFFFF</color>
+    <color name="item_txt_color">#a2a4a8</color>
+    <color name="list_item_bg">#383D4E</color>
+    <color name="green_txt">#22c55e</color>
+    <color name="orange_txt">#ea580c</color>
+    <color name="bg_book_detail">#ffff</color>
+
+    <color name="text_hint">#A09080</color>
+
+
+    <color name="bg_chip">#F5E7D8</color>
+    <color name="primary_brown">#7A3E1D</color>
 
 
     <color name="week_button">#F54927</color>
@@ -89,6 +108,25 @@
 
 
 
+
+    <color name="bg_screen">#FFF8F0</color>
+    <color name="card_bg">#FFFFFF</color>
+
+
+    <color name="primary_brown_dark">#4A2412</color>
+    <color name="accent_gold">#D4A373</color>
+
+    <color name="text_primary">#2B2118</color>
+
+
+    <color name="white_soft">#FFF8F0</color>
+    <color name="white_muted">#EADCCD</color>
+
+    <color name="status_complete_bg">#E6F4EA</color>
+    <color name="status_complete_text">#2E7D32</color>
+
+    <color name="status_ongoing_bg">#FFF3E0</color>
+    <color name="status_ongoing_text">#EF6C00</color>
 
 
 </resources>

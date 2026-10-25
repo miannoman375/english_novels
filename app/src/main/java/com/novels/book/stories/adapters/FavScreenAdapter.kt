@@ -46,11 +46,10 @@ class FavScreenAdapter(val items: List<fav_novel>, val activity: Activity) :
                 .into(binding.ivNovelCover)
             binding.tvNovelName.text = model.title
             binding.tvNovelAuthor.text = model.author
-//            binding.tvGenre.text = model.category_name
-//            binding.tvViews.text = "👁 ${model.views}K"
-//            binding.tvRating.text = "★ ${model.rate}"
+            binding.tvCategName.text=model.category_name
+            binding.tvStatusText.text="${model.views}K"
 
-            binding.root.setOnClickListener {
+            binding.ReadButton.setOnClickListener {
                 Admobutils.handleClick(activity, activity.getString(R.string.INTERSID))
                 {
                     val intent = Intent(activity, NovelDetailsScreen::class.java)

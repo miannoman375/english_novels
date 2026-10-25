@@ -4,29 +4,22 @@
     android:id="@+id/linearTopLine"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/white"
+    android:background="@drawable/bg_toolbar_stroke"
     android:elevation="3dp"
     android:gravity="start"
     android:orientation="horizontal">
 
-    <androidx.cardview.widget.CardView
+    <ImageView
         android:id="@+id/toolbarBackBtn"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_margin="15dp"
-        android:backgroundTint="@color/img_button_bg"
-        app:cardCornerRadius="15dp"
-        app:cardElevation="3dp"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:padding="5dp"
+        android:layout_marginStart="10dp"
+        android:src="@drawable/ic_back_btn"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:padding="3dp"
-            android:src="@drawable/ic_back_btn" />
-    </androidx.cardview.widget.CardView>
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/primary_txt" />
 
     <TextView
         android:id="@+id/tvToolbarTitle"
@@ -39,7 +32,7 @@
         android:gravity="center"
         android:singleLine="true"
         android:text="@string/app_name"
-        android:textColor="@color/text_color"
+        android:textColor="@color/primary_txt"
         android:textSize="@dimen/_20sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"

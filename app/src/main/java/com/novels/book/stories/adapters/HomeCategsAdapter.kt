@@ -1,26 +1,126 @@
+//package com.novels.book.stories.adapters
+//
+//import android.app.Activity
+//import android.content.Intent
+//import android.view.LayoutInflater
+//import android.view.View
+//import android.view.ViewGroup
+//import androidx.recyclerview.widget.LinearLayoutManager
+//import androidx.recyclerview.widget.RecyclerView
+//import com.novels.book.stories.R
+//import com.novels.book.stories.activity.NovelsLlistScreen
+//import com.novels.book.stories.databinding.ItemHomeCategLayoutBinding
+//import com.novels.book.stories.models.HomeCategory
+//import com.novels.book.stories.utils.Admobutils
+//
+//class HomeCategsAdapter(
+//    val items: List<HomeCategory>,
+//    val activity: Activity
+//) : RecyclerView.Adapter<HomeCategsAdapter.AdapterViewHolder>() {
+//
+//    override fun onCreateViewHolder(
+//        parent: ViewGroup,
+//        viewType: Int
+//    ): AdapterViewHolder {
+//        return AdapterViewHolder(
+//            ItemHomeCategLayoutBinding.inflate(
+//                LayoutInflater.from(parent.context),
+//                parent,
+//                false
+//            )
+//        )
+//    }
+//
+//    override fun onBindViewHolder(
+//        holder: AdapterViewHolder,
+//        position: Int
+//    ) {
+//        holder.bin_fun(
+//            model = items[position],
+//            activity = activity,
+//            isFeatured = position == 0
+//        )
+//    }
+//
+//    override fun getItemCount(): Int = items.size
+//
+//    class AdapterViewHolder(
+//        val binding: ItemHomeCategLayoutBinding
+//    ) : RecyclerView.ViewHolder(binding.root) {
+//
+//        fun bin_fun(
+//            model: HomeCategory,
+//            activity: Activity,
+//            isFeatured: Boolean
+//        ) {
+//            binding.tvCategName.text = model.name
+//
+//            val headerVisibility =
+//                if (isFeatured) View.GONE else View.VISIBLE
+//
+//            binding.tvCategName.visibility = headerVisibility
+//            binding.tvAllButton.visibility = headerVisibility
+//
+//            binding.RcvNovel.layoutManager = LinearLayoutManager(
+//                binding.root.context,
+//                RecyclerView.HORIZONTAL,
+//                false
+//            )
+//
+//            binding.RcvNovel.adapter = HomeChildAdapter(
+//                list = model.novels,
+//                activity = activity,
+//                isFeatured = isFeatured
+//            )
+//
+//            binding.tvAllButton.setOnClickListener {
+//                Admobutils.handleClick(
+//                    activity,
+//                    activity.getString(R.string.INTERSID)
+//                ) {
+//                    val intent = Intent(
+//                        activity,
+//                        NovelsLlistScreen::class.java
+//                    )
+//
+//                    intent.putExtra("id", model.id)
+//                    intent.putExtra("name", model.name)
+//                    activity.startActivity(intent)
+//                }
+//            }
+//        }
+//    }
+//}
+
 package com.novels.book.stories.adapters
 
 import android.app.Activity
 import android.content.Intent
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.novels.book.stories.R
 import com.novels.book.stories.activity.NovelsLlistScreen
 import com.novels.book.stories.databinding.ItemHomeCategLayoutBinding
 import com.novels.book.stories.models.HomeCategory
-import com.novels.book.stories.models.NovelsList
+import com.novels.book.stories.utils.Admobutils
 
-class HomeCategsAdapter(val items: List<HomeCategory>, val activity: Activity) :
-    RecyclerView.Adapter<HomeCategsAdapter.AdapterViewHolder>() {
+class HomeCategsAdapter(
+    val items: List<HomeCategory>,
+    val activity: Activity
+) : RecyclerView.Adapter<HomeCategsAdapter.AdapterViewHolder>() {
+
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
     ): AdapterViewHolder {
         return AdapterViewHolder(
-            binding = ItemHomeCategLayoutBinding.inflate(
-                LayoutInflater.from(
-                    parent.context
-                ), parent, false
+            ItemHomeCategLayoutBinding.inflate(
+                LayoutInflater.from(parent.context),
+                parent,
+                false
             )
         )
     }
@@ -29,29 +129,59 @@ class HomeCategsAdapter(val items: List<HomeCategory>, val activity: Activity) :
         holder: AdapterViewHolder,
         position: Int
     ) {
-        val model = items[position]
-        holder.bin_fun(model, activity)
+        holder.bin_fun(
+            model = items[position],
+            activity = activity,
+            isFeatured = position == 0
+        )
     }
 
-    override fun getItemCount() = items.size
+    override fun getItemCount(): Int = items.size
 
-    class AdapterViewHolder(val binding: ItemHomeCategLayoutBinding) :
-        RecyclerView.ViewHolder(binding.root) {
-        fun bin_fun(model: HomeCategory, activity: Activity) {
-            binding.tvCategName.text=model.name
-            binding.RcvNovel.Set_up_Child_rcv(model.novels,activity)
+    class AdapterViewHolder(
+        val binding: ItemHomeCategLayoutBinding
+    ) : RecyclerView.ViewHolder(binding.root) {
+
+        fun bin_fun(
+            model: HomeCategory,
+            activity: Activity,
+            isFeatured: Boolean
+        ) {
+            binding.tvCategName.text = model.name
+
+            val headerVisibility =
+                if (isFeatured) View.GONE else View.VISIBLE
+
+            binding.tvCategName.visibility = headerVisibility
+            binding.tvAllButton.visibility = headerVisibility
+
+            binding.RcvNovel.layoutManager = LinearLayoutManager(
+                binding.root.context,
+                RecyclerView.HORIZONTAL,
+                false
+            )
+
+            binding.RcvNovel.adapter = HomeChildAdapter(
+                list = model.novels,
+                activity = activity,
+                isFeatured = isFeatured
+            )
+
             binding.tvAllButton.setOnClickListener {
-                val intent = Intent(activity, NovelsLlistScreen::class.java)
-                intent.putExtra("id", model.id)
-                intent.putExtra("name", model.name)
-                activity.startActivity(intent)
-            }
+                Admobutils.handleClick(
+                    activity,
+                    activity.getString(R.string.INTERSID)
+                ) {
+                    val intent = Intent(
+                        activity,
+                        NovelsLlistScreen::class.java
+                    )
 
-        }
-        private fun RecyclerView.Set_up_Child_rcv(novelsList: List<NovelsList>, activity: Activity)
-        {
-            val adapter= HomeChildAdapter(list = novelsList,activity)
-            this.adapter=adapter
+                    intent.putExtra("id", model.id)
+                    intent.putExtra("name", model.name)
+                    activity.startActivity(intent)
+                }
+            }
         }
     }
 }

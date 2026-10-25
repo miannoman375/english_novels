@@ -1,5 +1,6 @@
 package com.novels.book.stories.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
@@ -15,6 +16,7 @@ import androidx.viewpager.widget.ViewPager
 import com.novels.book.stories.R
 import com.novels.book.stories.databinding.ActivityOnBoardingScreensBinding
 import com.novels.book.stories.fragment.OnBoardFragment
+import com.novels.book.stories.utils.PrefUtils
 import java.lang.reflect.Method
 
 class OnBoardingScreens : BaseActivity() {
@@ -29,12 +31,21 @@ class OnBoardingScreens : BaseActivity() {
         setContentView(binding.root)
         setupEdgeToEdge(binding.root)
 
+        binding.vpScreen.offscreenPageLimit = 1
+
         pagerAdapter = ScreenSlidePagerAdapter(supportFragmentManager)
         binding.vpScreen.adapter = pagerAdapter
         binding.dotsIndicator.setViewPager(binding.vpScreen)
 
         binding.btnNext.setOnClickListener {
-            binding.vpScreen.currentItem = binding.vpScreen.currentItem + 1
+            if (binding.vpScreen.currentItem < 2) {
+                binding.vpScreen.setCurrentItem(
+                    binding.vpScreen.currentItem + 1,
+                    true
+                )
+            } else {
+                openHome()
+            }
         }
 
         binding.vpScreen.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
@@ -47,19 +58,30 @@ class OnBoardingScreens : BaseActivity() {
             }
 
             override fun onPageSelected(position: Int) {
-                if (position == 2) {
-                    binding.btnNext.visibility = View.INVISIBLE
-                    binding.dotsIndicator.visibility = View.INVISIBLE
-                } else {
-                    binding.btnNext.visibility = View.VISIBLE
-                    binding.dotsIndicator.visibility = View.VISIBLE
-                }
+                updateControls(position)
             }
 
             override fun onPageScrollStateChanged(state: Int) {
                 // no-op
             }
         })
+
+        binding.vpScreen.post {
+            updateControls(binding.vpScreen.currentItem)
+        }
+    }
+
+    private fun updateControls(position: Int) {
+        val isLastPage = position == 2
+
+        binding.btnSkip.visibility =
+            if (isLastPage) View.INVISIBLE else View.VISIBLE
+
+        binding.btnNext.visibility = View.VISIBLE
+        binding.dotsIndicator.visibility = View.VISIBLE
+
+        binding.tvNext.text =
+            if (isLastPage) "Get Started" else "Next"
     }
 
     private inner class ScreenSlidePagerAdapter(
@@ -71,5 +93,17 @@ class OnBoardingScreens : BaseActivity() {
         }
 
         override fun getCount(): Int = 3
+    }
+
+    private fun openHome() {
+        PrefUtils.setFirstTimeFalse(this)
+
+        startActivity(
+            Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+        )
+
+        finish()
     }
 }

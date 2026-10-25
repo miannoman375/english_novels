@@ -1,104 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/bg_screen"
+    android:padding="18dp"
+    android:importantForAccessibility="noHideDescendants">
 
-    <com.facebook.shimmer.ShimmerFrameLayout
-        android:id="@+id/shimmerLayout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:shimmer_auto_start="true"
-        android:visibility="visible"
-        android:layout_margin="0dp">
+    <!-- Greeting -->
+    <View
+        android:id="@+id/shGreeting"
+        android:layout_width="110dp"
+        android:layout_height="14dp"
+        android:background="@drawable/bg_home_shimmer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+    <!-- Heading -->
+    <View
+        android:id="@+id/shTitle"
+        android:layout_width="0dp"
+        android:layout_height="26dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_home_shimmer"
+        app:layout_constraintWidth_percent="0.75"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shGreeting" />
 
-            <LinearLayout
-                android:orientation="vertical"
-                android:padding="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:background="@drawable/bg_round_shimmer"
-                    android:layout_marginBottom="20dp" />
+    <!-- Search -->
+    <View
+        android:id="@+id/shSearch"
+        android:layout_width="0dp"
+        android:layout_height="54dp"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/bg_home_shimmer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shTitle" />
 
-                <LinearLayout
-                    android:orientation="horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="5dp"
-                    android:weightSum="2">
+    <!-- Featured card -->
+    <View
+        android:id="@+id/shFeatured"
+        android:layout_width="0dp"
+        android:layout_height="190dp"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_home_shimmer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shSearch" />
 
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="200dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_round_shimmer"
-                        android:layout_marginEnd="8dp" />
+    <!-- Section heading -->
+    <View
+        android:id="@+id/shSection"
+        android:layout_width="140dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_home_shimmer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/shFeatured" />
 
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="200dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_round_shimmer"
-                        android:layout_marginStart="8dp" />
-                </LinearLayout>
+    <View
+        android:id="@+id/shBookOne"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_home_shimmer"
+        app:layout_constraintDimensionRatio="H,3:4"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/shBookTwo"
+        app:layout_constraintTop_toBottomOf="@id/shSection" />
 
-                <LinearLayout
-                    android:orientation="horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="5dp"
-                    android:weightSum="2">
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="200dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_round_shimmer"
-                        android:layout_marginEnd="8dp" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="200dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_round_shimmer"
-                        android:layout_marginStart="8dp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:orientation="horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="5dp"
-                    android:weightSum="2">
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="200dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_round_shimmer"
-                        android:layout_marginEnd="8dp" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="200dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_round_shimmer"
-                        android:layout_marginStart="8dp" />
-                </LinearLayout>
-
-
-            </LinearLayout>
-        </ScrollView>
-
-    </com.facebook.shimmer.ShimmerFrameLayout>
-
+    <View
+        android:id="@+id/shBookTwo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_home_shimmer"
+        app:layout_constraintDimensionRatio="H,3:4"
+        app:layout_constraintStart_toEndOf="@id/shBookOne"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/shBookOne" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

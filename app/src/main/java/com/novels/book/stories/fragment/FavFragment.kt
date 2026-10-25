@@ -53,47 +53,55 @@ class FavFragment : Fragment() {
             requireActivity(),
             FavViewModelFac(favrepo)
         )[FavViewModel::class.java]
-        fav_viewmodel.LoadFavNovels()
+//        fav_viewmodel.LoadFavNovels()
 //         init observer
         init_observer()
     }
 
 
 
-    fun init_observer() {
-        fav_viewmodel.favNovelLD.observe(viewLifecycleOwner) {
-            when (it) {
-                is Response.Success -> {
-                    binding.loadingLayout.root.visibility= View.GONE
-                    val templist = it.data
+    private fun init_observer() {
+        fav_viewmodel.favNovelLD.observe(viewLifecycleOwner) { response ->
 
+            when (response) {
+                is Response.Success -> {
                     fav_list.clear()
-                    templist?.forEach {
-                        fav_list.add(it)
+
+                    response.data?.let {
+                        fav_list.addAll(it)
                     }
-                    if (fav_list.isEmpty())
-                    {
-                        binding.notFoundLayout.root.visibility= View.VISIBLE
-                        binding.rcvFav.visibility= View.GONE
-                    }
-                    else
-                    {
-                        binding.notFoundLayout.root.visibility= View.GONE
-                        binding.rcvFav.visibility= View.VISIBLE
-                    }
+
                     adapter.notifyDataSetChanged()
 
+                    binding.loadingLayout.root.visibility = View.GONE
+
+                    if (fav_list.isEmpty()) {
+                        binding.rcvFav.visibility = View.GONE
+
+                        binding.notFoundLayout.notFText.text =
+                            "No favorites yet.\nSave novels you love to find them here."
+
+                        binding.notFoundLayout.root.visibility = View.VISIBLE
+                    } else {
+                        binding.notFoundLayout.root.visibility = View.GONE
+                        binding.rcvFav.visibility = View.VISIBLE
+                    }
                 }
 
                 is Response.Loading -> {
-                    binding.loadingLayout.root.visibility= View.VISIBLE
-                    binding.notFoundLayout.root.visibility= View.GONE
-                    binding.rcvFav.visibility= View.GONE
+                    binding.loadingLayout.root.visibility = View.VISIBLE
+                    binding.notFoundLayout.root.visibility = View.GONE
+                    binding.rcvFav.visibility = View.GONE
                 }
+
                 is Response.Error -> {
-                    binding.loadingLayout.root.visibility= View.GONE
-                    binding.notFoundLayout.root.visibility= View.VISIBLE
-                    binding.rcvFav.visibility= View.GONE
+                    binding.loadingLayout.root.visibility = View.GONE
+                    binding.rcvFav.visibility = View.GONE
+
+                    binding.notFoundLayout.notFText.text =
+                        "Unable to load favorites.\nPlease try again."
+
+                    binding.notFoundLayout.root.visibility = View.VISIBLE
                 }
             }
         }

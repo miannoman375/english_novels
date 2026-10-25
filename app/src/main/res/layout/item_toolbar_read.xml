@@ -3,66 +3,53 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:elevation="3dp"
-    android:background="@color/white">
+    android:background="@drawable/bg_toolbar_stroke"
+    android:elevation="3dp">
 
-    <androidx.cardview.widget.CardView
+
+    <ImageView
         android:id="@+id/back_btn"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_margin="15dp"
-        app:cardCornerRadius="15dp"
-        app:cardElevation="3dp"
-        android:backgroundTint="@color/img_button_bg"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:layout_marginStart="10dp"
+        android:padding="5dp"
+        android:src="@drawable/ic_back_btn"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" >
-        <ImageView
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:padding="3dp"
-            android:src="@drawable/ic_back_btn" />
-    </androidx.cardview.widget.CardView>
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/primary_txt" />
 
     <TextView
         android:id="@+id/tvToolbarTitle"
-        android:fontFamily="@font/jameelnori"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_gravity=""
+        android:layout_marginHorizontal="10sp"
         android:ellipsize="end"
+        android:fontFamily="@font/jameelnori"
         android:gravity="center"
         android:singleLine="true"
-        android:textStyle="bold"
-        android:layout_marginHorizontal="10sp"
         android:text="@string/app_name"
-        android:textColor="@color/text_color"
+        android:textColor="@color/primary_txt"
         android:textSize="@dimen/_20sp"
-        app:layout_constraintTop_toTopOf="parent"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/setting_button"
         app:layout_constraintStart_toEndOf="@+id/back_btn"
-        app:layout_constraintEnd_toStartOf="@+id/setting_button"/>
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.cardview.widget.CardView
+
+    <ImageView
         android:id="@+id/setting_button"
         android:layout_width="30dp"
         android:layout_height="30dp"
-        android:layout_margin="15dp"
-        app:cardCornerRadius="15dp"
-        app:cardElevation="3dp"
-        android:backgroundTint="@color/img_button_bg"
+        android:padding="5dp"
+        android:layout_marginEnd="10dp"
+        android:src="@drawable/ic_setting"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" >
-        <ImageView
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:padding="5dp"
-            android:src="@drawable/ic_setting"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-    </androidx.cardview.widget.CardView>
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/primary_txt" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

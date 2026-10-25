@@ -23,12 +23,13 @@
 
 
 
-    <string name="ob_title_1">Endless Stories</string>
-    <string name="ob_title_2">Read with Comfort</string>
-    <string name="ob_title_3">Read Anywhere, Anytime</string>
+    <string name="ob_title_1">Discover Your Next Story</string>
+    <string name="ob_disc_1">Explore Urdu novels across your favorite genres.</string>
 
-    <string name="ob_disc_1">Explore thousands of romantic, social, and classic Urdu novels.</string>
-    <string name="ob_disc_2">Personalize your experience with custom fonts</string>
-    <string name="ob_disc_3">Download your favorite novels and enjoy reading without the internet</string>
+    <string name="ob_title_2">Read Anytime, Anywhere</string>
+    <string name="ob_disc_2">Download episodes and enjoy your stories offline.</string>
+
+    <string name="ob_title_3">Pick Up Where You Left Off</string>
+    <string name="ob_disc_3">Save your favorites and continue from your last read chapter.</string>
 
 </resources>
