@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -52,15 +54,23 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
+//    kotlinOptions {
+//        jvmTarget = "11"
+//    }
 
     buildFeatures {
         viewBinding = true
         buildConfig = true
     }
 }
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
+}
+
+
 
 dependencies {
 
@@ -126,6 +136,9 @@ dependencies {
     //// unity mediation
     implementation("com.unity3d.ads:unity-ads:4.16.5")
     implementation("com.google.ads.mediation:unity:4.16.5.0")
+
+    /// in app review
+    implementation("com.google.android.play:review:2.0.2")
 
 
 }

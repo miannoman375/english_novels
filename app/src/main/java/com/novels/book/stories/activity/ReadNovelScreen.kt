@@ -23,6 +23,7 @@ import com.novels.book.stories.models.NovelDetails
 import com.novels.book.stories.repository.DownloadRepository
 import com.novels.book.stories.room_db.App_Db
 import com.novels.book.stories.utils.Admobutils
+import com.novels.book.stories.utils.InAppReviewUtils
 import com.novels.book.stories.utils.PrefUtils
 import com.novels.book.stories.utils.ReaderSettingsSheet
 import com.novels.book.stories.viewmodel_factory.ReaderVewModelFac
@@ -129,8 +130,10 @@ class ReadNovelScreen : BaseActivity() {
 
     private fun goNext() {
         if (position < novelData.episodes.size - 1) {
-            position++
-            loadCurrentChapter()
+            InAppReviewUtils.onNextEpisode(this) {
+                position++
+                loadCurrentChapter()
+            }
         }
     }
 
@@ -303,5 +306,6 @@ class ReadNovelScreen : BaseActivity() {
             1f + readerSpacingProgress / 20f
         )
     }
+
 
 }

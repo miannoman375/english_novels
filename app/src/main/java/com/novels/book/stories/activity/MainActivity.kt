@@ -245,6 +245,12 @@ class MainActivity : BaseActivity() {
 
         if (newFragment === activeFragment) return
 
+        val shouldReloadHome =
+            activeFragment != null &&
+                    activeFragment !is HomeFragment &&
+                    newFragment is HomeFragment &&
+                    newFragment.isAdded
+
         manager.beginTransaction().apply {
             setReorderingAllowed(true)
 
@@ -279,6 +285,10 @@ class MainActivity : BaseActivity() {
         }
 
         activeFragment = newFragment
+
+        if (shouldReloadHome) {
+            (newFragment as HomeFragment).reloadHome()
+        }
     }
 
 
@@ -351,6 +361,5 @@ class MainActivity : BaseActivity() {
             it.id == R.id.frame_view && !it.isHidden
         }
     }
-
 
 }

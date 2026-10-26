@@ -26,7 +26,6 @@
             android:importantForAccessibility="no"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_splash"
-            app:tint="@color/primary_brown"
             app:layout_constraintWidth_percent="0.55"
             app:layout_constraintWidth_max="200dp"
             app:layout_constraintDimensionRatio="H,2:1"

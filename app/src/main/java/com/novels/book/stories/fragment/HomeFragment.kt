@@ -338,4 +338,9 @@ class HomeFragment : Fragment() {
         }
     }
 
+
+    fun reloadHome() {
+        viewmodel.load_home()
+    }
+
 }
