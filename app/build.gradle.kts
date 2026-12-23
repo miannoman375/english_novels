@@ -10,14 +10,15 @@ plugins {
 
 android {
     namespace = "com.novels.book.stories"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.novels.book.stories"
         minSdk = 24
+        //noinspection OldTargetApi
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.1.2"
+        versionCode = 13
+        versionName = "1.1.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -97,17 +98,17 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version")
 
     //// coroutines
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
 
     ///// image download
-    implementation("com.github.bumptech.glide:glide:5.0.5")
+    implementation("com.github.bumptech.glide:glide:5.0.9")
 
     ///// shimmer
     implementation("com.facebook.shimmer:shimmer:0.5.0")
 
     //// admob
-    implementation("com.google.android.gms:play-services-ads:24.9.0")
+    implementation("com.google.android.gms:play-services-ads:25.5.0")
 
     //// splash screen
     implementation("androidx.core:core-splashscreen:1.2.0")
@@ -120,22 +121,22 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:3.0.0")
 
     ///slider dots
-    implementation("com.tbuonomo:dotsindicator:5.1.0")
+    implementation("com.tbuonomo:dotsindicator:5.0")
 
 
     /// ok http
-    implementation("com.squareup.okhttp3:okhttp:5.3.2")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("com.airbnb.android:lottie:6.7.1")
 
 
     val room_version = "2.6.1"
-    implementation ("androidx.room:room-runtime:2.8.4")
-    implementation ("androidx.room:room-ktx:2.8.4")
-    kapt("androidx.room:room-compiler:2.8.4")
+    implementation ("androidx.room:room-runtime:2.8.5")
+    implementation ("androidx.room:room-ktx:2.8.5")
+    kapt("androidx.room:room-compiler:2.8.5")
 
     //// unity mediation
-    implementation("com.unity3d.ads:unity-ads:4.16.5")
-    implementation("com.google.ads.mediation:unity:4.16.5.0")
+    implementation("com.unity3d.ads:unity-ads:4.21.0")
+    implementation("com.google.ads.mediation:unity:4.21.0.0")
 
     /// in app review
     implementation("com.google.android.play:review:2.0.2")

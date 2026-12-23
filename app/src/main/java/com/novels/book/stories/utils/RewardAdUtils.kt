@@ -3,6 +3,7 @@ package com.novels.book.stories.utils
 import android.app.Activity
 import android.content.Context
 import android.util.Log
+import android.widget.Toast
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
@@ -82,6 +83,103 @@ object RewardAdUtils {
             rewardGiven = true
             onRewardEarned() // ✅ unlock ONLY
         })
+    }
+    fun clearCachedAd() {
+        rewardedAd = null
+    }
+
+    private var creditAdBusy = false
+
+    fun showCreditRewardAd(
+        activity: Activity,
+        onReward: () -> Unit,
+        onFinished: () -> Unit
+    ) {
+        if (
+            activity.isFinishing ||
+            activity.isDestroyed ||
+            creditAdBusy ||
+            !AdEligibility.canEarnPassCredits(activity)
+        ) {
+            onFinished()
+            return
+        }
+
+        creditAdBusy = true
+
+        var rewardDelivered = false
+        var flowFinished = false
+
+        fun finishFlow() {
+            if (flowFinished) return
+            flowFinished = true
+            creditAdBusy = false
+            onFinished()
+        }
+
+        fun showError() {
+            if (!activity.isFinishing && !activity.isDestroyed) {
+                Toast.makeText(
+                    activity,
+                    "Ad unavailable. Please try again.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        RewardedAd.load(
+            activity.applicationContext,
+            activity.getString(R.string.REWARDID),
+            AdRequest.Builder().build(),
+            object : RewardedAdLoadCallback() {
+
+                override fun onAdLoaded(ad: RewardedAd) {
+                    if (
+                        activity.isFinishing ||
+                        activity.isDestroyed ||
+                        !AdEligibility.canEarnPassCredits(activity)
+                    ) {
+                        finishFlow()
+                        return
+                    }
+
+                    ad.fullScreenContentCallback =
+                        object : FullScreenContentCallback() {
+
+                            override fun onAdDismissedFullScreenContent() {
+                                finishFlow()
+                            }
+
+                            override fun onAdFailedToShowFullScreenContent(
+                                error: AdError
+                            ) {
+                                Log.w(
+                                    "CreditReward",
+                                    "Show failed: ${error.message}"
+                                )
+                                showError()
+                                finishFlow()
+                            }
+                        }
+
+                    ad.show(activity) {
+                        if (!rewardDelivered) {
+                            rewardDelivered = true
+                            onReward()
+                        }
+                    }
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    Log.w(
+                        "CreditReward",
+                        "Load failed: ${error.message}"
+                    )
+                    showError()
+                    finishFlow()
+                }
+            }
+        )
     }
 
 }

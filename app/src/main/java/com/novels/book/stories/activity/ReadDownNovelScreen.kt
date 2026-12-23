@@ -17,6 +17,8 @@ import java.io.File
 class ReadDownNovelScreen : BaseActivity() {
 
 
+    protected override val enableInternetListener: Boolean = false
+
 
     lateinit var binding: ActivityReadNovelScreenBinding
 

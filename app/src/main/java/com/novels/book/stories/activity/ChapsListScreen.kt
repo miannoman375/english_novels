@@ -40,6 +40,8 @@ class ChapsListScreen : BaseActivity() , EpisodeClickListner {
     lateinit var viewmodel: DownloadViewModell
     val down_chap_list: ArrayList<download_chapter> = ArrayList()
 
+    
+
 
 
 

@@ -32,4 +32,32 @@
     <string name="ob_title_3">Pick Up Where You Left Off</string>
     <string name="ob_disc_3">Save your favorites and continue from your last read chapter.</string>
 
+    <string name="no_internet_title">No Internet Connection</string>
+    <string name="no_internet_message">Check your connection and try again, or go offline to read your downloaded novels.</string>
+    <string name="no_internet_retry">Try Again</string>
+    <string name="no_internet_go_offline">Go Offline</string>
+
+
+    <string name="pass_title">Read Without Interruptions</string>
+    <string name="pass_description">Earn 5 credits to activate 24 hours of ad-free reading. Each rewarded ad earns 1 credit. Your credits stay saved.</string>
+    <string name="pass_credit_count">%1$d / %2$d credits</string>
+    <string name="pass_remaining">Pass active • %1$s remaining</string>
+    <string name="pass_ready">Your pass is ready. Activate whenever you like.</string>
+    <string name="pass_not_active">The 24-hour timer starts only after activation.</string>
+
+    <string name="pass_loading">Please wait…</string>
+    <string name="pass_continue">Continue Reading</string>
+
+    <string name="pass_badge">YOUR READING REWARD</string>
+    <string name="pass_hero_title">24 Hours.\nJust Your Stories.</string>
+    <string name="pass_hero_description">Earn 5 credits by watching rewarded ads, then activate a full day of ad-free reading.</string>
+    <string name="pass_progress_label">YOUR SAVED CREDITS</string>
+    <string name="pass_maybe_later">Maybe Later</string>
+    <string name="pass_saved_note">Credits stay saved. Watching ads is optional.</string>
+
+    <string name="pass_watch">Watch Ad · Earn 1 Credit</string>
+    <string name="pass_activate">Activate My 24-Hour Pass</string>
+
+    <string name="pass_ad_unavailable">Ad unavailable right now. Please try again shortly.</string>
+
 </resources>

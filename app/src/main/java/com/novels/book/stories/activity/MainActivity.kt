@@ -20,8 +20,11 @@ import com.novels.book.stories.fragment.DownloadsFragment
 import com.novels.book.stories.fragment.FavFragment
 import com.novels.book.stories.fragment.HomeFragment
 import com.novels.book.stories.fragment.SettingFragment
+import com.novels.book.stories.utils.AdEligibility
+import com.novels.book.stories.utils.AdFreePassUtils
 import com.novels.book.stories.utils.Admobutils
 import com.novels.book.stories.utils.NoInternet
+import com.novels.book.stories.utils.RewardAdUtils
 
 class MainActivity : BaseActivity() {
 
@@ -52,6 +55,8 @@ class MainActivity : BaseActivity() {
 
     private var navigationRequestId = 0
 
+    protected override val enableInternetListener: Boolean = false
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,7 +69,20 @@ class MainActivity : BaseActivity() {
         Admobutils.BannerAd(this@MainActivity, getString(R.string.BANNERID))
 
 
-        networkUtils = NoInternet(this@MainActivity)
+//        networkUtils = NoInternet(this@MainActivity)
+        networkUtils = NoInternet(this@MainActivity) {
+            if (
+                !isFinishing &&
+                !isDestroyed &&
+                !supportFragmentManager.isStateSaved
+            ) {
+                navigationRequestId++
+
+                // Go Offline: directly Downloads open karo.
+                switchFragment { getDownloadFragment() }
+                binding.bottomNavig.selectedItemId = R.id.download_id
+            }
+        }
 
         //// bottom navig
         binding.bottomNavig.itemActiveIndicatorColor =
@@ -94,20 +112,45 @@ class MainActivity : BaseActivity() {
 //            }
 //        }
 //        onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
+//        val onBackPressedCallback = object : OnBackPressedCallback(true) {
+//
+//            override fun handleOnBackPressed() {
+//                if (
+//                    activeFragment is HomeFragment ||
+//                    (
+//                            activeFragment is DownloadsFragment &&
+//                                    !networkUtils.isInternetConnected()
+//                            )
+//                ) {
+//                } else {
+//                    // Pehle Home open karo.
+//
+//                        // Cancel any older pending navigation callback.
+//                        navigationRequestId++
+//
+//                        switchFragment { getHomeFragment() }
+//                        binding.bottomNavig.selectedItemId = R.id.explore_id
+//
+//                }
+//            }
+//        }
+
         val onBackPressedCallback = object : OnBackPressedCallback(true) {
 
             override fun handleOnBackPressed() {
-                if (activeFragment is HomeFragment) {
+                if (
+                    activeFragment is HomeFragment ||
+                    (
+                            activeFragment is DownloadsFragment &&
+                                    !networkUtils.isInternetConnected()
+                            )
+                ) {
                     exitdialog()
                 } else {
-                    // Pehle Home open karo.
+                    navigationRequestId++
 
-                        // Cancel any older pending navigation callback.
-                        navigationRequestId++
-
-                        switchFragment { getHomeFragment() }
-                        binding.bottomNavig.selectedItemId = R.id.explore_id
-
+                    switchFragment { getHomeFragment() }
+                    binding.bottomNavig.selectedItemId = R.id.explore_id
                 }
             }
         }
@@ -117,7 +160,41 @@ class MainActivity : BaseActivity() {
             onBackPressedCallback
         )
 
+
         setupBottomNavigation()
+
+        if (
+            savedInstanceState == null &&
+            intent.getBooleanExtra("open_downloads", false)
+        ) {
+            navigationRequestId++
+
+            switchFragment { getDownloadFragment() }
+            binding.bottomNavig.selectedItemId = R.id.download_id
+
+            intent.removeExtra("open_downloads")
+        }
+
+        if (
+            savedInstanceState == null &&
+            activeFragment !is DownloadsFragment &&
+            networkUtils.isInternetConnected() &&
+            AdEligibility.canShowAds(this)
+        ) {
+            binding.root.post {
+                if (
+                    !isFinishing &&
+                    !isDestroyed &&
+                    lifecycle.currentState.isAtLeast(
+                        androidx.lifecycle.Lifecycle.State.RESUMED
+                    ) &&
+                    networkUtils.isInternetConnected() &&
+                    AdEligibility.canShowAds(this)
+                ) {
+                    showAdFreePassDialog()
+                }
+            }
+        }
 
     }
 
@@ -168,6 +245,10 @@ class MainActivity : BaseActivity() {
             }
 
             if (alreadyActive) {
+                return@setOnItemSelectedListener true
+            }
+            if (!networkUtils.isInternetConnected()) {
+                switchFragment(fragmentProvider)
                 return@setOnItemSelectedListener true
             }
 
@@ -285,6 +366,9 @@ class MainActivity : BaseActivity() {
         }
 
         activeFragment = newFragment
+        networkUtils.setDialogEnabled(
+            newFragment !is DownloadsFragment
+        )
 
         if (shouldReloadHome) {
             (newFragment as HomeFragment).reloadHome()
@@ -324,10 +408,19 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    override fun onStart() {
-        super.onStart()
-        networkUtils.registerNetworkListener()
-    }
+//    override fun onStart() {
+//        super.onStart()
+//        networkUtils.registerNetworkListener()
+//    }
+override fun onStart() {
+    super.onStart()
+
+    networkUtils.setDialogEnabled(
+        activeFragment !is DownloadsFragment
+    )
+
+    networkUtils.registerNetworkListener()
+}
 
     override fun onStop() {
         networkUtils.unregisterNetworkListener()
@@ -361,5 +454,22 @@ class MainActivity : BaseActivity() {
             it.id == R.id.frame_view && !it.isHidden
         }
     }
+
+    private fun showAdFreePassDialog() {
+        AdFreePassUtils.showDialog(
+            activity = this@MainActivity,
+            onWatchAd = { onReward, onFinished ->
+                RewardAdUtils.showCreditRewardAd(
+                    activity = this@MainActivity,
+                    onReward = onReward,
+                    onFinished = onFinished
+                )
+            },
+            onPassActivated = {
+                Admobutils.hideAdsForPass(this@MainActivity)
+            }
+        )
+    }
+
 
 }
