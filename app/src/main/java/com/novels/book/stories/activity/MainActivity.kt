@@ -175,6 +175,27 @@ class MainActivity : BaseActivity() {
             intent.removeExtra("open_downloads")
         }
 
+//        if (
+//            savedInstanceState == null &&
+//            activeFragment !is DownloadsFragment &&
+//            networkUtils.isInternetConnected() &&
+//            AdEligibility.canShowAds(this)
+//        ) {
+//            binding.root.post {
+//                if (
+//                    !isFinishing &&
+//                    !isDestroyed &&
+//                    lifecycle.currentState.isAtLeast(
+//                        androidx.lifecycle.Lifecycle.State.RESUMED
+//                    ) &&
+//                    networkUtils.isInternetConnected() &&
+//                    AdEligibility.canShowAds(this)
+//                ) {
+//                    showAdFreePassDialog()
+//                }
+//            }
+//        }
+
         if (
             savedInstanceState == null &&
             activeFragment !is DownloadsFragment &&
@@ -196,6 +217,27 @@ class MainActivity : BaseActivity() {
             }
         }
 
+    }
+
+    private var passOfferHandled = false
+
+    override fun onPostResume() {
+        super.onPostResume()
+
+        if (
+            passOfferHandled ||
+            isFinishing ||
+            isDestroyed ||
+            supportFragmentManager.isStateSaved ||
+            activeFragment !is HomeFragment ||
+            !networkUtils.isInternetConnected() ||
+            !AdEligibility.canShowAds(this)
+        ) {
+            return
+        }
+
+        passOfferHandled = true
+        showAdFreePassDialog()
     }
 
 

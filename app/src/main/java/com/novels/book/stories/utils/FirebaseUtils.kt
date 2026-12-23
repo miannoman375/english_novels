@@ -22,7 +22,7 @@ object FirebaseUtils {
                 val apiKey = dataSnapshot.child("API_KEY").getValue(String::class.java)
                 Api_key = apiKey
 
-                Log.d("FirebaseUtils", "API Key: ${apiKey ?: "null"}")
+//                Log.d("FirebaseUtils", "API Key: ${apiKey ?: "null"}")
 
                 onComplete(enable, apiKey)
 

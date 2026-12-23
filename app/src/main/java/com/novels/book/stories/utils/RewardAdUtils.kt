@@ -18,25 +18,69 @@ object RewardAdUtils {
     private var rewardedAd: RewardedAd? = null
     private var isLoading = false
 
+//    fun loadRewardAd(context: Context) {
+//        if (rewardedAd != null || isLoading) return
+//        if (FirebaseUtils.isAdEnable == true) {
+//            val adUnitId = context.getString(R.string.REWARDID)
+//            val adRequest = AdRequest.Builder().build()
+//            RewardedAd.load(context, adUnitId, adRequest, object : RewardedAdLoadCallback() {
+//                override fun onAdLoaded(ad: RewardedAd) {
+//                    rewardedAd = ad
+//                    isLoading = false
+//                    Log.d("ads_con", "Ad Loaded Successfully")
+//                }
+//
+//                override fun onAdFailedToLoad(adError: LoadAdError) {
+//                    rewardedAd = null
+//                    isLoading = false
+//                    Log.d("ads_con", "Ad Loaded Successfully")
+//                }
+//            })
+//        }
+//    }
+
     fun loadRewardAd(context: Context) {
+        if (!AdEligibility.canShowAds(context)) {
+            rewardedAd = null
+            return
+        }
+
         if (rewardedAd != null || isLoading) return
-        if (FirebaseUtils.isAdEnable == true) {
-            val adUnitId = context.getString(R.string.REWARDID)
-            val adRequest = AdRequest.Builder().build()
-            RewardedAd.load(context, adUnitId, adRequest, object : RewardedAdLoadCallback() {
+
+        isLoading = true
+
+        val appContext = context.applicationContext
+
+        RewardedAd.load(
+            appContext,
+            appContext.getString(R.string.REWARDID),
+            AdRequest.Builder().build(),
+            object : RewardedAdLoadCallback() {
+
                 override fun onAdLoaded(ad: RewardedAd) {
-                    rewardedAd = ad
                     isLoading = false
-                    Log.d("ads_con", "Ad Loaded Successfully")
+
+                    rewardedAd =
+                        if (AdEligibility.canShowAds(appContext)) {
+                            ad
+                        } else {
+                            null
+                        }
+
+                    Log.d("RewardAdUtils", "Reward loaded")
                 }
 
-                override fun onAdFailedToLoad(adError: LoadAdError) {
-                    rewardedAd = null
+                override fun onAdFailedToLoad(error: LoadAdError) {
                     isLoading = false
-                    Log.d("ads_con", "Ad Loaded Successfully")
+                    rewardedAd = null
+
+                    Log.w(
+                        "RewardAdUtils",
+                        "Reward load failed: ${error.message}"
+                    )
                 }
-            })
-        }
+            }
+        )
     }
 
     fun checkAndShow(activity: Activity, onAdReady: () -> Unit, onAdNotAvailable: () -> Unit) {
@@ -53,36 +97,121 @@ object RewardAdUtils {
         }
     }
 
+//    fun showRewardAd(
+//        activity: Activity,
+//        onRewardEarned: () -> Unit,
+//        onNavigateNext: () -> Unit
+//    ) {
+//        val ad = rewardedAd ?: return
+//
+//        var rewardGiven = false // 🔥 KEY FIX
+//
+//        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+//
+//            override fun onAdDismissedFullScreenContent() {
+//                rewardedAd = null
+//                loadRewardAd(activity)
+//
+//                if (rewardGiven) {
+//                    onNavigateNext() // ✅ navigate ONLY AFTER dismiss
+//                }
+//            }
+//
+//            override fun onAdFailedToShowFullScreenContent(adError: AdError) {
+//                rewardedAd = null
+//                loadRewardAd(activity)
+//            }
+//        }
+//
+//        ad.show(activity, OnUserEarnedRewardListener {
+//            rewardGiven = true
+//            onRewardEarned() // ✅ unlock ONLY
+//        })
+//    }
+
     fun showRewardAd(
         activity: Activity,
         onRewardEarned: () -> Unit,
         onNavigateNext: () -> Unit
     ) {
-        val ad = rewardedAd ?: return
+        if (activity.isFinishing || activity.isDestroyed) return
 
-        var rewardGiven = false // 🔥 KEY FIX
+        // Ad-free pass ke dauran episode reward show nahi karna.
+        if (!AdEligibility.canShowAds(activity)) {
+            rewardedAd = null
+            onNavigateNext()
+            return
+        }
 
-        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+        val ad = rewardedAd
 
-            override fun onAdDismissedFullScreenContent() {
-                rewardedAd = null
-                loadRewardAd(activity)
+        if (ad == null) {
+            loadRewardAd(activity)
 
-                if (rewardGiven) {
-                    onNavigateNext() // ✅ navigate ONLY AFTER dismiss
-                }
-            }
+            Toast.makeText(
+                activity,
+                "Ad unavailable. Please try again.",
+                Toast.LENGTH_SHORT
+            ).show()
 
-            override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-                rewardedAd = null
-                loadRewardAd(activity)
+            return
+        }
+
+        // Consume immediately to prevent showing the same ad twice.
+        rewardedAd = null
+
+        var rewardGiven = false
+        var dismissed = false
+        var navigated = false
+
+        fun navigateIfReady() {
+            if (
+                rewardGiven &&
+                dismissed &&
+                !navigated &&
+                !activity.isFinishing &&
+                !activity.isDestroyed
+            ) {
+                navigated = true
+                onNavigateNext()
             }
         }
 
-        ad.show(activity, OnUserEarnedRewardListener {
-            rewardGiven = true
-            onRewardEarned() // ✅ unlock ONLY
-        })
+        ad.fullScreenContentCallback =
+            object : FullScreenContentCallback() {
+
+                override fun onAdDismissedFullScreenContent() {
+                    dismissed = true
+                    navigateIfReady()
+
+                    loadRewardAd(activity.applicationContext)
+                }
+
+                override fun onAdFailedToShowFullScreenContent(
+                    error: AdError
+                ) {
+                    Log.w(
+                        "RewardAdUtils",
+                        "Reward show failed: ${error.message}"
+                    )
+
+                    Toast.makeText(
+                        activity,
+                        "Ad unavailable. Please try again.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    loadRewardAd(activity.applicationContext)
+                }
+            }
+
+        ad.show(activity) {
+            if (!rewardGiven) {
+                rewardGiven = true
+                onRewardEarned()
+                navigateIfReady()
+            }
+        }
     }
     fun clearCachedAd() {
         rewardedAd = null
