@@ -196,26 +196,26 @@ class MainActivity : BaseActivity() {
 //            }
 //        }
 
-        if (
-            savedInstanceState == null &&
-            activeFragment !is DownloadsFragment &&
-            networkUtils.isInternetConnected() &&
-            AdEligibility.canShowAds(this)
-        ) {
-            binding.root.post {
-                if (
-                    !isFinishing &&
-                    !isDestroyed &&
-                    lifecycle.currentState.isAtLeast(
-                        androidx.lifecycle.Lifecycle.State.RESUMED
-                    ) &&
-                    networkUtils.isInternetConnected() &&
-                    AdEligibility.canShowAds(this)
-                ) {
-                    showAdFreePassDialog()
-                }
-            }
-        }
+//        if (
+//            savedInstanceState == null &&
+//            activeFragment !is DownloadsFragment &&
+//            networkUtils.isInternetConnected() &&
+//            AdEligibility.canShowAds(this)
+//        ) {
+//            binding.root.post {
+//                if (
+//                    !isFinishing &&
+//                    !isDestroyed &&
+//                    lifecycle.currentState.isAtLeast(
+//                        androidx.lifecycle.Lifecycle.State.RESUMED
+//                    ) &&
+//                    networkUtils.isInternetConnected() &&
+//                    AdEligibility.canShowAds(this)
+//                ) {
+//                    showAdFreePassDialog()
+//                }
+//            }
+//        }
 
     }
 

@@ -83,8 +83,29 @@ object RewardAdUtils {
         )
     }
 
-    fun checkAndShow(activity: Activity, onAdReady: () -> Unit, onAdNotAvailable: () -> Unit) {
-        if (FirebaseUtils.isAdEnable != true) {
+//    fun checkAndShow(activity: Activity, onAdReady: () -> Unit, onAdNotAvailable: () -> Unit) {
+//        if (FirebaseUtils.isAdEnable != true) {
+//            onAdNotAvailable()
+//            return
+//        }
+//
+//        if (rewardedAd != null) {
+//            onAdReady()
+//        } else {
+//            loadRewardAd(activity)
+//            onAdNotAvailable()
+//        }
+//    }
+
+    fun checkAndShow(
+        activity: Activity,
+        onAdReady: () -> Unit,
+        onAdNotAvailable: () -> Unit
+    ) {
+        if (activity.isFinishing || activity.isDestroyed) return
+
+        if (!AdEligibility.canShowAds(activity)) {
+            rewardedAd = null
             onAdNotAvailable()
             return
         }
