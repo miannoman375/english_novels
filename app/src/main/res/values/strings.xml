@@ -60,4 +60,7 @@
 
     <string name="pass_ad_unavailable">Ad unavailable right now. Please try again shortly.</string>
 
+    <string name="reader_retry">Try Again</string>
+    <string name="pass_settings_title">Ad-Free Pass</string>
+    <string name="pass_settings_description">View saved credits, activate your pass, or check remaining time.</string>
 </resources>

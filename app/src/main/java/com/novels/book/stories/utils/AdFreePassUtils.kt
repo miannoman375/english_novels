@@ -4,6 +4,14 @@ import android.app.Activity
 import android.app.Dialog
 import android.content.Context
 import android.os.CountDownTimer
+import android.os.Handler
+import android.os.Looper
+import android.content.SharedPreferences
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
+import java.lang.ref.WeakReference
+import java.util.WeakHashMap
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -14,6 +22,50 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 object AdFreePassUtils {
+
+    private val dialogs = WeakHashMap<Activity, WeakReference<Dialog>>()
+
+    fun showDefaultDialog(activity: Activity) {
+        showDialog(
+            activity,
+            onWatchAd = { reward, finished ->
+                RewardAdUtils.showCreditRewardAd(activity, reward, finished)
+            },
+            onPassActivated = { Admobutils.hideAdsForPass(activity) }
+        )
+    }
+
+    /** Observe activation and expiry only while the owning screen is started. */
+    fun observeChanges(context: Context, onChange: () -> Unit): () -> Unit {
+        val appContext = context.applicationContext
+        val handler = Handler(Looper.getMainLooper())
+        val preferences = prefs(appContext)
+        var stopped = false
+        var previous: Boolean? = null
+        lateinit var check: Runnable
+        check = Runnable {
+            if (!stopped) {
+                val active = isPassActive(appContext)
+                if (previous != active) {
+                    previous = active
+                    onChange()
+                }
+                handler.removeCallbacks(check)
+                val remaining = getRemainingMillis(appContext)
+                handler.postDelayed(check, if (active) remaining.coerceIn(1L, 60_000L) else 60_000L)
+            }
+        }
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+            handler.post(check)
+        }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        handler.post(check)
+        return {
+            stopped = true
+            handler.removeCallbacks(check)
+            preferences.unregisterOnSharedPreferenceChangeListener(listener)
+        }
+    }
 
     private const val PREFS = "ad_free_pass"
     private const val KEY_CREDITS = "credits"
@@ -113,11 +165,17 @@ object AdFreePassUtils {
         ) -> Unit,
         onPassActivated: () -> Unit
     ) {
-        if (activity.isFinishing || activity.isDestroyed) return
+        if (activity.isFinishing || activity.isDestroyed || dialogs[activity]?.get()?.isShowing == true) return
 
         val dialog = Dialog(activity, R.style.rounddialog)
         dialog.setContentView(R.layout.dialog_ad_free_pass)
         dialog.setCancelable(true)
+        dialogs[activity] = WeakReference(dialog)
+        val owner = activity as? LifecycleOwner
+        val lifecycleObserver = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_DESTROY) dialog.dismiss()
+        }
+        owner?.lifecycle?.addObserver(lifecycleObserver)
 
         val creditText =
             dialog.findViewById<TextView>(
@@ -327,6 +385,9 @@ object AdFreePassUtils {
         }
 
         dialog.setOnDismissListener {
+            RewardAdUtils.cancelCreditRewardAd(activity)
+            owner?.lifecycle?.removeObserver(lifecycleObserver)
+            dialogs.remove(activity)
             timer?.cancel()
             timer = null
         }
