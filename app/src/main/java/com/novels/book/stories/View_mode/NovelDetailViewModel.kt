@@ -11,11 +11,22 @@ import kotlinx.coroutines.launch
 
 class NovelDetailViewModel(private val repo: NovelsNetworkRepository) : ViewModel() {
 
-    val apikey = FirebaseUtils.Api_key.toString()
+//    val apikey = FirebaseUtils.Api_key.toString()
     private val _NovelDetails= MutableLiveData<Response<NovelDetails>>()
     val NovelsDetailLD get()  =_NovelDetails
 
     fun loadNovelDetail(id: Int) {
+
+        val apikey = FirebaseUtils.Api_key
+
+        if (apikey.isNullOrBlank()) {
+            _NovelDetails.value = Response.Error(
+                IllegalStateException(
+                    "Configuration load nahi hui. Dobara try karein."
+                )
+            )
+            return
+        }
         _NovelDetails.value= Response.Loading()
 
         viewModelScope.launch {

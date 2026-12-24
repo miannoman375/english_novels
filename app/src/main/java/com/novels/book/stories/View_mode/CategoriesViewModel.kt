@@ -11,11 +11,22 @@ import kotlinx.coroutines.launch
 
 class CategoriesViewModel(private val repo: NovelsNetworkRepository) : ViewModel() {
 
-    val apikey = FirebaseUtils.Api_key.toString()
+//    val apikey = FirebaseUtils.Api_key.toString()
     private val _categoryData= MutableLiveData<Response<List<CategoriesModel>>>()
     val catagoriesLD get()  =_categoryData
 
     fun loadCategories() {
+
+        val apikey = FirebaseUtils.Api_key
+
+        if (apikey.isNullOrBlank()) {
+            _categoryData.value = Response.Error(
+                IllegalStateException(
+                    "Configuration load nahi hui. Dobara try karein."
+                )
+            )
+            return
+        }
         _categoryData.value= Response.Loading()
 
         viewModelScope.launch {

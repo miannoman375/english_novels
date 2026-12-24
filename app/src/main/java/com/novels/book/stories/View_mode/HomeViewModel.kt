@@ -12,12 +12,23 @@ import kotlinx.coroutines.launch
 
 class HomeViewModel(private val repo: NovelsNetworkRepository) : ViewModel() {
 
-    val apikey = FirebaseUtils.Api_key.toString()
+//    val apikey = FirebaseUtils.Api_key.toString()
     private val homeCategData= MutableLiveData<Response<List<HomeCategory>>>()
     val homecategLD get() = homeCategData
 
 
     fun load_home() {
+        val apikey = FirebaseUtils.Api_key
+
+        if (apikey.isNullOrBlank()) {
+            homeCategData.value = Response.Error(
+                IllegalStateException(
+                    "Configuration load nahi hui. Internet connect karke retry karein."
+                )
+            )
+            return
+        }
+
         homeCategData.value= Response.Loading()
         viewModelScope.launch {
             try {
@@ -36,6 +47,17 @@ class HomeViewModel(private val repo: NovelsNetworkRepository) : ViewModel() {
     val searchLD get() = searchdata
 
     fun searchNovel(query: String){
+
+        val apikey = FirebaseUtils.Api_key
+
+        if (apikey.isNullOrBlank()) {
+            searchdata.value = Response.Error(
+                IllegalStateException(
+                    "Configuration load nahi hui. Dobara try karein."
+                )
+            )
+            return
+        }
         searchdata.value= Response.Loading()
         viewModelScope.launch {
             try {

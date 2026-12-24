@@ -19,6 +19,8 @@ class DownloadedChapsScreen : BaseActivity() {
     lateinit var viewmodel: DownloadViewModell
 
     lateinit var adapter: DownChapsListAdapter
+
+    protected override val enableInternetListener: Boolean = false
     val chap_list: ArrayList<download_chapter> = ArrayList()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
