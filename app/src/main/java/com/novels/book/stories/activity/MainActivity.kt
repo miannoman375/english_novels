@@ -506,6 +506,9 @@ override fun onStart() {
 
     private fun refreshOnlineConfiguration() {
         FirebaseUtils.refreshConfiguration(this) { _, key ->
+            if (!isFinishing && !isDestroyed && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
+                Admobutils.refreshAds(this)
+            }
             if (!isFinishing && !isDestroyed &&
                 lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED) &&
                 networkUtils.isInternetConnected() && !key.isNullOrBlank()
@@ -523,20 +526,6 @@ override fun onStart() {
     }
 
     private fun showAdFreePassDialog() {
-        AdFreePassUtils.showDialog(
-            activity = this@MainActivity,
-            onWatchAd = { onReward, onFinished ->
-                RewardAdUtils.showCreditRewardAd(
-                    activity = this@MainActivity,
-                    onReward = onReward,
-                    onFinished = onFinished
-                )
-            },
-            onPassActivated = {
-                Admobutils.hideAdsForPass(this@MainActivity)
-            }
-        )
+        AdFreePassUtils.showDefaultDialog(this)
     }
-
-
 }
