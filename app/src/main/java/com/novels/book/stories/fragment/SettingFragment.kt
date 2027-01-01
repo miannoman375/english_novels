@@ -16,6 +16,8 @@ import com.novels.book.stories.BuildConfig
 import com.novels.book.stories.R
 import com.novels.book.stories.databinding.FragmentSettingFragmentBinding
 import com.novels.book.stories.utils.Admobutils
+import com.novels.book.stories.utils.AdFreePassUtils
+import com.novels.book.stories.activity.ReadingRewardsActivity
 import com.novels.book.stories.utils.ReaderSettingsSheet
 import com.novels.book.stories.utils.RewardAdUtils
 
@@ -72,6 +74,10 @@ class SettingFragment : Fragment() {
 
             optionSugges.setOnClickListener { Admobutils.handleClick(requireActivity(), getString(R.string.INTERSID))
             { suggestion_fun(requireActivity()) }}
+
+            binding.optionAdFreePass.setOnClickListener {
+                ReadingRewardsActivity.open(requireActivity())
+            }
 
             binding.optionReaderSettings.setOnClickListener {
                 ReaderSettingsSheet.show(requireContext())

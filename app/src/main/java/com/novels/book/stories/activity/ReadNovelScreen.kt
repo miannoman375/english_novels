@@ -28,6 +28,7 @@ import com.novels.book.stories.utils.PrefUtils
 import com.novels.book.stories.utils.ReaderSettingsSheet
 import com.novels.book.stories.viewmodel_factory.ReaderVewModelFac
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -39,6 +40,10 @@ class ReadNovelScreen : BaseActivity() {
 
     private lateinit var novelData: NovelDetails
     private var position = 0
+    private var chapterJob: Job? = null
+    private var restoredScroll = 0
+    private var navigationPending = false
+    override val enableInternetListener: Boolean = false
     lateinit var viewmodel: ReaderViewModel
 
 
@@ -52,13 +57,10 @@ class ReadNovelScreen : BaseActivity() {
         binding = ActivityReadNovelScreenBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        //////
         setupEdgeToEdge(binding.root)
 
-        ///
         loadReaderSettings()
 
-        ///// banner ad
         Admobutils.BannerAd(this@ReadNovelScreen, getString(R.string.BANNERID))
 
         binding.toolBar.backBtn.setOnClickListener {
@@ -67,20 +69,26 @@ class ReadNovelScreen : BaseActivity() {
         }
 
 
-        //// fav repo
         val database = App_Db.getDB(this@ReadNovelScreen)
         repo = DownloadRepository(database.down_nov_dao())
 
-        position = intent.getIntExtra("position", -1)
-        novelData = intent.getSerializableExtra("novel") as NovelDetails
+        position = savedInstanceState?.getInt("reader_position")
+            ?: intent.getIntExtra("position", 0)
+        restoredScroll = savedInstanceState?.getInt("reader_scroll") ?: 0
+        val suppliedNovel = intent.getSerializableExtra("novel") as? NovelDetails
+        if (suppliedNovel == null || suppliedNovel.episodes.isEmpty()) {
+            finish()
+            return
+        }
+        novelData = suppliedNovel
+        position = position.coerceIn(novelData.episodes.indices)
 
-        //// toolbar text
         binding.toolBar.tvToolbarTitle.text=novelData.title
 
 
         initViewModel()
-        observeData()
         loadCurrentChapter()
+        observeData()
 
         binding.nextButton.setOnClickListener {
             Admobutils.handleClick(this, getString(R.string.INTERSID))
@@ -91,9 +99,17 @@ class ReadNovelScreen : BaseActivity() {
             { goPrevious() }
         }
 
+        binding.readerRetryButton.setOnClickListener { loadCurrentChapter() }
+
         binding.toolBar.settingButton.setOnClickListener { openReaderSettingsBottomSheet() }
     }
 
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt("reader_position", position)
+        outState.putInt("reader_scroll", binding.readerScrollBar.scrollY)
+        super.onSaveInstanceState(outState)
+    }
 
     private fun initViewModel() {
         val dao = App_Db.getDB(this).down_nov_dao()
@@ -107,11 +123,17 @@ class ReadNovelScreen : BaseActivity() {
     private fun observeData() {
         viewmodel.chapterText.observe(this) {
             binding.chapterContentTxt.text = it
+            if (it.isBlank()) return@observe
             binding.readerScrollBar.post {
-                binding.readerScrollBar.scrollTo(0, 0)
+                binding.readerScrollBar.scrollTo(0, restoredScroll)
+                restoredScroll = 0
                 binding.readerScrollBar.clearFocus()
                 binding.chapterContentTxt.requestFocus()
             }
+        }
+        viewmodel.errorMessage.observe(this) { message ->
+            binding.readerErrorLayout.visibility = if (message == null) View.GONE else View.VISIBLE
+            binding.readerErrorText.text = message
         }
         viewmodel.isLoading.observe(this) {
             if (it) {
@@ -123,69 +145,33 @@ class ReadNovelScreen : BaseActivity() {
     }
 
     private fun loadCurrentChapter() {
-        lifecycleScope.launch {
+        chapterJob?.cancel()
+        chapterJob = lifecycleScope.launch {
             viewmodel.loadChapter(novelData, position)
         }
     }
 
     private fun goNext() {
-        if (position < novelData.episodes.size - 1) {
-            InAppReviewUtils.onNextEpisode(this) {
+        if (navigationPending || position >= novelData.episodes.size - 1) return
+        navigationPending = true
+        InAppReviewUtils.onNextEpisode(this) {
+            navigationPending = false
+            if (!isFinishing && !isDestroyed && position < novelData.episodes.size - 1) {
                 position++
+                restoredScroll = 0
                 loadCurrentChapter()
             }
         }
     }
 
     private fun goPrevious() {
-        if (position > 0) {
+        if (!navigationPending && position > 0) {
+            restoredScroll = 0
             position--
             loadCurrentChapter()
         }
     }
 
-    ////setting
-//    @SuppressLint("MissingInflatedId")
-//    private fun openReaderSettingsBottomSheet() {
-//        val bottomSheet = BottomSheetDialog(this)
-//        val view = layoutInflater.inflate(R.layout.item_reader_screen_bottom_sheet, null)
-//        bottomSheet.setContentView(view)
-//
-//        val textSizeSeek = view.findViewById<SeekBar>(R.id.textSizeSeekBar)
-//        val lineSpacingSeek = view.findViewById<SeekBar>(R.id.lineSpacingSeekBar)
-//
-////        val close_button = view.findViewById<CardView>(R.id.close_bottom_btn)
-//
-////        close_button.setOnClickListener { bottomSheet.dismiss() }
-//
-//        // Default values
-//        textSizeSeek.progress = 18
-//        lineSpacingSeek.progress = 10
-//
-//        // TEXT SIZE CHANGE
-//        textSizeSeek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-//            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-//                val size = 12 + progress
-//                binding.chapterContentTxt.textSize = size.toFloat()
-//            }
-//
-//            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-//            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-//        })
-//
-//        // LINE SPACING CHANGE
-//        lineSpacingSeek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-//            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-//                val spacing = 1f + (progress / 20f)
-//                binding.chapterContentTxt.setLineSpacing(0f, spacing)
-//            }
-//
-//            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-//            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-//        })
-//
-//        bottomSheet.show()
-//    }
 
 
     private fun openReaderSettingsBottomSheet() {

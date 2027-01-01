@@ -11,6 +11,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import com.novels.book.stories.R
 import com.novels.book.stories.utils.Admobutils
+import com.novels.book.stories.utils.AdFreePassUtils
 import com.novels.book.stories.utils.NoInternet
 import com.novels.book.stories.utils.FirebaseUtils
 
@@ -21,9 +22,15 @@ abstract class BaseActivity : AppCompatActivity() {
     protected open val enableInternetListener: Boolean = true
 
     private var baseNetworkUtils: NoInternet? = null
+    private var stopAdMonitoring: (() -> Unit)? = null
 
     override fun onStart() {
         super.onStart()
+
+        stopAdMonitoring?.invoke()
+        stopAdMonitoring = AdFreePassUtils.observeChanges(this) {
+            Admobutils.refreshAds(this)
+        }
 
         if (!enableInternetListener) return
 
@@ -39,6 +46,8 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     override fun onStop() {
+        stopAdMonitoring?.invoke()
+        stopAdMonitoring = null
         baseNetworkUtils?.unregisterNetworkListener()
         super.onStop()
     }
@@ -62,6 +71,9 @@ abstract class BaseActivity : AppCompatActivity() {
 
     private fun refreshOnlineConfiguration() {
         FirebaseUtils.refreshConfiguration(this) { _, key ->
+            if (!isFinishing && !isDestroyed && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) {
+                Admobutils.refreshAds(this)
+            }
             if (!isFinishing && !isDestroyed &&
                 lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED) &&
                 baseNetworkUtils?.isInternetConnected() == true &&

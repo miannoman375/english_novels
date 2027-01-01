@@ -2,6 +2,11 @@ package com.novels.book.stories.utils
 
 import android.app.Activity
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import android.util.Log
 import android.widget.Toast
 import com.google.android.gms.ads.AdError
@@ -18,26 +23,6 @@ object RewardAdUtils {
     private var rewardedAd: RewardedAd? = null
     private var isLoading = false
 
-//    fun loadRewardAd(context: Context) {
-//        if (rewardedAd != null || isLoading) return
-//        if (FirebaseUtils.isAdEnable == true) {
-//            val adUnitId = context.getString(R.string.REWARDID)
-//            val adRequest = AdRequest.Builder().build()
-//            RewardedAd.load(context, adUnitId, adRequest, object : RewardedAdLoadCallback() {
-//                override fun onAdLoaded(ad: RewardedAd) {
-//                    rewardedAd = ad
-//                    isLoading = false
-//                    Log.d("ads_con", "Ad Loaded Successfully")
-//                }
-//
-//                override fun onAdFailedToLoad(adError: LoadAdError) {
-//                    rewardedAd = null
-//                    isLoading = false
-//                    Log.d("ads_con", "Ad Loaded Successfully")
-//                }
-//            })
-//        }
-//    }
 
     fun loadRewardAd(context: Context) {
         if (!AdEligibility.canShowAds(context)) {
@@ -83,19 +68,6 @@ object RewardAdUtils {
         )
     }
 
-//    fun checkAndShow(activity: Activity, onAdReady: () -> Unit, onAdNotAvailable: () -> Unit) {
-//        if (FirebaseUtils.isAdEnable != true) {
-//            onAdNotAvailable()
-//            return
-//        }
-//
-//        if (rewardedAd != null) {
-//            onAdReady()
-//        } else {
-//            loadRewardAd(activity)
-//            onAdNotAvailable()
-//        }
-//    }
 
     fun checkAndShow(
         activity: Activity,
@@ -118,37 +90,6 @@ object RewardAdUtils {
         }
     }
 
-//    fun showRewardAd(
-//        activity: Activity,
-//        onRewardEarned: () -> Unit,
-//        onNavigateNext: () -> Unit
-//    ) {
-//        val ad = rewardedAd ?: return
-//
-//        var rewardGiven = false // 🔥 KEY FIX
-//
-//        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-//
-//            override fun onAdDismissedFullScreenContent() {
-//                rewardedAd = null
-//                loadRewardAd(activity)
-//
-//                if (rewardGiven) {
-//                    onNavigateNext() // ✅ navigate ONLY AFTER dismiss
-//                }
-//            }
-//
-//            override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-//                rewardedAd = null
-//                loadRewardAd(activity)
-//            }
-//        }
-//
-//        ad.show(activity, OnUserEarnedRewardListener {
-//            rewardGiven = true
-//            onRewardEarned() // ✅ unlock ONLY
-//        })
-//    }
 
     fun showRewardAd(
         activity: Activity,
@@ -157,7 +98,6 @@ object RewardAdUtils {
     ) {
         if (activity.isFinishing || activity.isDestroyed) return
 
-        // Ad-free pass ke dauran episode reward show nahi karna.
         if (!AdEligibility.canShowAds(activity)) {
             rewardedAd = null
             onNavigateNext()
@@ -178,8 +118,13 @@ object RewardAdUtils {
             return
         }
 
-        // Consume immediately to prevent showing the same ad twice.
         rewardedAd = null
+
+        val fullScreenToken = Any()
+        if (!FullScreenAdGate.acquire(fullScreenToken)) {
+            onNavigateNext()
+            return
+        }
 
         var rewardGiven = false
         var dismissed = false
@@ -202,6 +147,7 @@ object RewardAdUtils {
             object : FullScreenContentCallback() {
 
                 override fun onAdDismissedFullScreenContent() {
+                    FullScreenAdGate.release(fullScreenToken)
                     dismissed = true
                     navigateIfReady()
 
@@ -211,6 +157,7 @@ object RewardAdUtils {
                 override fun onAdFailedToShowFullScreenContent(
                     error: AdError
                 ) {
+                    FullScreenAdGate.release(fullScreenToken)
                     Log.w(
                         "RewardAdUtils",
                         "Reward show failed: ${error.message}"
@@ -226,113 +173,149 @@ object RewardAdUtils {
                 }
             }
 
-        ad.show(activity) {
-            if (!rewardGiven) {
-                rewardGiven = true
-                onRewardEarned()
-                navigateIfReady()
+        try {
+            ad.show(activity) {
+                if (!rewardGiven) {
+                    rewardGiven = true
+                    onRewardEarned()
+                    navigateIfReady()
+                }
             }
+        } catch (error: Exception) {
+            FullScreenAdGate.release(fullScreenToken)
+            Log.w("RewardAdUtils", "Unable to show episode reward", error)
+            onNavigateNext()
         }
     }
     fun clearCachedAd() {
         rewardedAd = null
     }
 
-    private var creditAdBusy = false
+    private val handler = Handler(Looper.getMainLooper())
+
+    private class CreditAttempt(
+        val activity: Activity,
+        val onFinished: () -> Unit
+    ) {
+        var cancelled = false
+        var showing = false
+        var finished = false
+        var timeout: Runnable? = null
+        var observer: LifecycleEventObserver? = null
+    }
+
+    private var creditAttempt: CreditAttempt? = null
+
+    private fun finishCreditAttempt(attempt: CreditAttempt) {
+        if (attempt.finished) return
+        attempt.finished = true
+        attempt.timeout?.let { handler.removeCallbacks(it) }
+        attempt.observer?.let { observer ->
+            (attempt.activity as? LifecycleOwner)?.lifecycle?.removeObserver(observer)
+        }
+        FullScreenAdGate.release(attempt)
+        if (creditAttempt === attempt) creditAttempt = null
+        attempt.onFinished()
+    }
+
+    /** Cancels only a pending load. An already shown ad can still deliver its earned reward. */
+    fun cancelCreditRewardAd(activity: Activity) {
+        val attempt = creditAttempt ?: return
+        if (attempt.activity !== activity || attempt.showing) return
+        attempt.cancelled = true
+        finishCreditAttempt(attempt)
+    }
 
     fun showCreditRewardAd(
         activity: Activity,
         onReward: () -> Unit,
         onFinished: () -> Unit
     ) {
-        if (
-            activity.isFinishing ||
-            activity.isDestroyed ||
-            creditAdBusy ||
+        val owner = activity as? LifecycleOwner ?: run {
+            onFinished()
+            return
+        }
+        if (activity.isFinishing || activity.isDestroyed || creditAttempt != null ||
+            !owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
             !AdEligibility.canEarnPassCredits(activity)
         ) {
             onFinished()
             return
         }
 
-        creditAdBusy = true
-
+        val attempt = CreditAttempt(activity, onFinished)
+        creditAttempt = attempt
         var rewardDelivered = false
-        var flowFinished = false
-
-        fun finishFlow() {
-            if (flowFinished) return
-            flowFinished = true
-            creditAdBusy = false
-            onFinished()
-        }
-
-        fun showError() {
-            if (!activity.isFinishing && !activity.isDestroyed) {
-                Toast.makeText(
-                    activity,
-                    "Ad unavailable. Please try again.",
-                    Toast.LENGTH_SHORT
-                ).show()
+        attempt.observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_DESTROY) {
+                cancelCreditRewardAd(activity)
             }
         }
+        owner.lifecycle.addObserver(attempt.observer!!)
+        attempt.timeout = Runnable {
+            if (!attempt.showing) {
+                attempt.cancelled = true
+                finishCreditAttempt(attempt)
+                if (!activity.isFinishing && !activity.isDestroyed) {
+                    Toast.makeText(activity, "Ad loading timed out. Please try again.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+        handler.postDelayed(attempt.timeout!!, 30_000L)
 
         RewardedAd.load(
             activity.applicationContext,
             activity.getString(R.string.REWARDID),
             AdRequest.Builder().build(),
             object : RewardedAdLoadCallback() {
-
                 override fun onAdLoaded(ad: RewardedAd) {
-                    if (
-                        activity.isFinishing ||
-                        activity.isDestroyed ||
+                    if (attempt.cancelled || attempt.finished || creditAttempt !== attempt ||
+                        activity.isFinishing || activity.isDestroyed ||
+                        !owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) ||
                         !AdEligibility.canEarnPassCredits(activity)
                     ) {
-                        finishFlow()
+                        finishCreditAttempt(attempt)
                         return
                     }
-
-                    ad.fullScreenContentCallback =
-                        object : FullScreenContentCallback() {
-
-                            override fun onAdDismissedFullScreenContent() {
-                                finishFlow()
-                            }
-
-                            override fun onAdFailedToShowFullScreenContent(
-                                error: AdError
-                            ) {
-                                Log.w(
-                                    "CreditReward",
-                                    "Show failed: ${error.message}"
-                                )
-                                showError()
-                                finishFlow()
-                            }
+                    if (!FullScreenAdGate.acquire(attempt)) {
+                        finishCreditAttempt(attempt)
+                        return
+                    }
+                    attempt.showing = true
+                    attempt.timeout?.let { handler.removeCallbacks(it) }
+                    ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                        override fun onAdDismissedFullScreenContent() {
+                            finishCreditAttempt(attempt)
                         }
 
-                    ad.show(activity) {
-                        if (!rewardDelivered) {
-                            rewardDelivered = true
-                            onReward()
+                        override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                            Log.w("CreditReward", "Show failed: ${error.message}")
+                            if (!activity.isFinishing && !activity.isDestroyed) {
+                                Toast.makeText(activity, "Ad unavailable. Please try again.", Toast.LENGTH_SHORT).show()
+                            }
+                            finishCreditAttempt(attempt)
                         }
+                    }
+                    try {
+                        ad.show(activity) {
+                            if (!rewardDelivered) {
+                                rewardDelivered = true
+                                onReward()
+                            }
+                        }
+                    } catch (error: Exception) {
+                        Log.w("CreditReward", "Unable to show rewarded ad", error)
+                        finishCreditAttempt(attempt)
                     }
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
-                    Log.w(
-                        "CreditReward",
-                        "Load failed: ${error.message}"
-                    )
-                    showError()
-                    finishFlow()
+                    if (attempt.cancelled || attempt.finished) return
+                    Log.w("CreditReward", "Load failed: ${error.message}")
+                    Toast.makeText(activity, "Ad unavailable. Please try again.", Toast.LENGTH_SHORT).show()
+                    finishCreditAttempt(attempt)
                 }
             }
         )
     }
-
 }
-
-
-
