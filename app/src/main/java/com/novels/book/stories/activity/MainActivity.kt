@@ -235,12 +235,14 @@ class MainActivity : BaseActivity() {
             supportFragmentManager.isStateSaved ||
             activeFragment !is HomeFragment ||
             !networkUtils.isInternetConnected() ||
-            !AdEligibility.canShowAds(this)
+            !AdEligibility.canShowAds(this) ||
+            !AdFreePassUtils.shouldOfferOnHome(this)
         ) {
             return
         }
 
         passOfferHandled = true
+        AdFreePassUtils.markHomeOfferShown(this)
         showAdFreePassDialog()
     }
 

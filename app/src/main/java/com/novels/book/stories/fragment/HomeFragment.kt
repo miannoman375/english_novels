@@ -11,6 +11,8 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.ConcatAdapter
+import com.novels.book.stories.adapters.RewardsCardAdapter
 import com.novels.book.stories.Apis.RetrofitClient
 import com.novels.book.stories.R
 import com.novels.book.stories.View_mode.HomeViewModel
@@ -81,7 +83,10 @@ class HomeFragment : Fragment() {
 
         ///// Homeadapter
         HomeCategAdapter = HomeCategsAdapter(homeCategList, requireActivity())
-        binding.rcvHomeCategs.adapter = HomeCategAdapter
+        binding.rcvHomeCategs.adapter = ConcatAdapter(
+            RewardsCardAdapter(requireActivity(), viewLifecycleOwner),
+            HomeCategAdapter
+        )
 
         val currentState = viewmodel.homecategLD.value
 
@@ -348,6 +353,12 @@ class HomeFragment : Fragment() {
             val query = binding.searchLayout.etSearchInput.text?.toString()?.trim().orEmpty()
             if (query.isNotBlank()) viewmodel.searchNovel(query)
         }
+    }
+
+    override fun onDestroyView() {
+        binding.rcvHomeCategs.adapter = null
+        binding.rcvSearchNovels.adapter = null
+        super.onDestroyView()
     }
 
     fun reloadHome() {

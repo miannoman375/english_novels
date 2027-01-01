@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layoutDirection="ltr" android:orientation="vertical" android:padding="24dp">
+
+    <TextView android:id="@+id/rewards_badge" style="@style/RewardsEyebrow"
+        android:layout_width="wrap_content" android:background="@drawable/bg_rewards_badge"
+        android:text="@string/pass_badge" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:layout_width="112dp" android:layout_height="104dp"
+            android:importantForAccessibility="no" android:src="@drawable/ic_rewards_book_shield" />
+        <TextView android:id="@+id/rewards_hero_title" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="12dp" android:fontFamily="@font/poppins_semibold"
+            android:text="@string/rewards_hero_earning" android:textColor="@color/primary_txt"
+            android:textSize="25sp" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/rewards_hero_subtitle" style="@style/RewardsBody"
+        android:layout_marginTop="10dp" android:text="@string/rewards_subtitle_earning" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:orientation="horizontal"
+        android:baselineAligned="false">
+        <TextView style="@style/RewardsBody" android:layout_width="0dp" android:layout_weight="1"
+            android:gravity="center" android:background="@drawable/bg_rewards_badge"
+            android:text="@string/rewards_no_banners" android:textColor="@color/primary_brown"
+            android:textSize="11sp" />
+        <TextView style="@style/RewardsBody" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_marginStart="8dp" android:gravity="center"
+            android:background="@drawable/bg_rewards_badge" android:text="@string/rewards_no_fullscreen"
+            android:textColor="@color/primary_brown" android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="22dp" android:orientation="vertical" android:padding="20dp"
+        android:background="@drawable/bg_rewards_card">
+
+        <LinearLayout android:id="@+id/rewards_credit_group" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/RewardsEyebrow" android:gravity="center"
+                android:text="@string/rewards_saved_credits" />
+            <TextView android:id="@+id/pass_credit_progress" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:fontFamily="@font/poppins_semibold" android:gravity="center"
+                android:textColor="@color/primary_txt" android:textSize="30sp" />
+            <LinearLayout android:id="@+id/rewards_steps" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                android:gravity="center" android:orientation="horizontal">
+                <TextView android:id="@+id/rewards_step_1" style="@style/RewardsStep" />
+                <TextView android:id="@+id/rewards_step_2" style="@style/RewardsStep" />
+                <TextView android:id="@+id/rewards_step_3" style="@style/RewardsStep" />
+                <TextView android:id="@+id/rewards_step_4" style="@style/RewardsStep" />
+                <TextView android:id="@+id/rewards_step_5" style="@style/RewardsStep" />
+            </LinearLayout>
+            <!-- Retain the original progress ID for existing integrations/accessibility. -->
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/pass_progress_bar" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                android:indeterminate="false" android:max="5" android:visibility="gone"
+                app:indicatorColor="@color/accent_gold" app:trackColor="@color/stroke_soft" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/rewards_time_group" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <TextView style="@style/RewardsEyebrow" android:gravity="center"
+                android:text="@string/rewards_time_remaining" />
+            <TextView android:id="@+id/rewards_countdown" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:fontFamily="@font/poppins_semibold" android:gravity="center"
+                android:textColor="@color/primary_txt" android:textSize="34sp"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/pass_status" style="@style/RewardsBody"
+            android:layout_marginTop="14dp" android:gravity="center" android:textColor="@color/primary_txt" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/pass_watch_btn"
+            style="@style/RewardsPrimaryButton" android:layout_marginTop="20dp"
+            android:text="@string/rewards_watch_one" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/pass_activate_btn"
+            style="@style/RewardsPrimaryButton" android:layout_marginTop="20dp"
+            android:visibility="gone" android:text="@string/rewards_activate" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/rewards_notice" style="@style/RewardsBody"
+        android:layout_marginTop="12dp" android:gravity="center" android:visibility="gone" />
+
+    <LinearLayout android:id="@+id/rewards_rule_card" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="14dp"
+        android:background="@drawable/bg_rewards_card" android:orientation="vertical" android:padding="18dp">
+        <TextView style="@style/RewardsBody" android:fontFamily="@font/poppins_semibold"
+            android:text="@string/rewards_rule_title" android:textColor="@color/primary_brown"
+            android:textSize="15sp" />
+        <TextView style="@style/RewardsBody" android:layout_marginTop="4dp"
+            android:text="@string/rewards_rule_body" android:textSize="12sp" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/pass_close_btn"
+        style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp"
+        android:fontFamily="@font/poppins" android:text="@string/rewards_keep_reading"
+        android:textAllCaps="false" android:textColor="@color/text_secondary" />
+
+    <com.google.android.material.button.MaterialButton android:id="@+id/rewards_details_btn"
+        style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="48dp"
+        android:fontFamily="@font/poppins_semibold" android:text="@string/rewards_view_details"
+        android:textAllCaps="false" android:textColor="@color/primary_brown" />
+
+    <TextView style="@style/RewardsBody" android:layout_marginTop="8dp" android:gravity="center"
+        android:text="@string/rewards_free_note" android:textSize="11sp" />
+</LinearLayout>

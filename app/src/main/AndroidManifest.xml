@@ -20,6 +20,9 @@
         android:theme="@style/Theme.Novels_english"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".activity.ReadingRewardsActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.OnBoardingScreens"
             android:exported="false" />
         <activity
